@@ -22,7 +22,7 @@ inputImagem.addEventListener('change', () => {
   }
 });
 
-// 🔀 Alternância de tipo de questão
+// Alternância de tipo de questão
 const tipoSel      = document.getElementById('tipo');
 const blocoAlts    = document.getElementById('bloco-alternativas');
 const blocoCorreta = document.getElementById('bloco-correta');
@@ -66,7 +66,7 @@ checksSoma.forEach(chk => chk.addEventListener('change', () => {
   somaResultado.textContent = soma;
 }));
 
-// 🔒 Verifica login + admin
+// Verifica login + admin
 async function verificarAcesso() {
   const { data: { session } } = await supabase.auth.getSession();
 
@@ -93,7 +93,7 @@ async function verificarAcesso() {
 
 verificarAcesso();
 
-// 🗜️ Comprime a imagem antes do upload
+// Comprime a imagem antes do upload
 async function comprimirImagem(file) {
   const opcoes = {
     maxSizeMB: 0.15,
@@ -184,7 +184,7 @@ form.addEventListener('submit', async (e) => {
     msg.textContent = 'Erro ao salvar: ' + error.message;
     msg.className = 'erro';
   } else {
-    msg.textContent = '✅ Questão salva com sucesso!';
+    msg.textContent = 'Questão salva com sucesso.';
     msg.className = 'ok';
     form.reset();
     preview.style.display = 'none';

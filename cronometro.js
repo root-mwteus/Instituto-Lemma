@@ -78,7 +78,7 @@ async function parar() {
     msg.textContent = 'Erro ao salvar: ' + error.message;
     msg.style.color = '#ff8080';
   } else {
-    msg.textContent = `✅ Sessão de ${Math.round(segundos / 60)}min salva!`;
+    msg.textContent = `Sessão de ${Math.round(segundos / 60)}min salva.`;
     msg.style.color = '#4ade80';
     carregarHoje();
   }

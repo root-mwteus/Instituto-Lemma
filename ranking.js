@@ -5,7 +5,7 @@ function formatarTempo(seg) {
   return `${m}min`;
 }
 
-const medalhas = ['🥇', '🥈', '🥉'];
+const medalhas = ['I', 'II', 'III'];
 
 async function carregarRanking() {
   const lista = document.getElementById('lista');
@@ -21,12 +21,12 @@ async function carregarRanking() {
     return;
   }
   if (!data || data.length === 0) {
-    lista.innerHTML = `<p class="vazio">Ninguém estudou ainda. Seja o primeiro! 🚀</p>`;
+    lista.innerHTML = `<p class="vazio">Ninguém estudou ainda. Seja o primeiro.</p>`;
     return;
   }
 
   lista.innerHTML = data.map((aluno, i) => {
-    const foto = aluno.avatar || 'https://via.placeholder.com/42?text=%F0%9F%91%A4';
+    const foto = aluno.avatar || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%2316131f'/%3E%3Ccircle cx='20' cy='15' r='6' fill='%23c4b5fd'/%3E%3Cpath d='M9 34c0-6 5-10 11-10s11 4 11 10' fill='%23c4b5fd'/%3E%3C/svg%3E";
     const pos = i < 3 ? medalhas[i] : (i + 1);
     const classe = i < 3 ? `top${i + 1}` : '';
     return `

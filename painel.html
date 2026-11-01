@@ -12,54 +12,58 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Painel - Instituto LEMMA</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <title>Painel — Instituto LEMMA</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
     body {
       display:flex; justify-content:center; align-items:center;
       min-height:100vh; padding:1.5rem;
-      background:#000; color:#fff;
+      background:#0b0a0f; color:#f4f2f8;
     }
     .painel-box {
       position:relative;
-      background:rgba(255,255,255,.05);
-      border:1px solid rgba(168,85,247,.3);
-      padding:2.5rem 2rem; border-radius:1.25rem;
-      width:100%; max-width:380px; text-align:center;
-      backdrop-filter:blur(12px);
+      background:#110f18;
+      border:1px solid rgba(255,255,255,.11);
+      padding:2.75rem 2.25rem; border-radius:2px;
+      width:100%; max-width:400px; text-align:center;
     }
-    .painel-box::before {
-      content:''; position:absolute; inset:0; z-index:-1;
-      background:radial-gradient(circle at 50% 0%, rgba(168,85,247,.25), transparent 70%);
+    .painel-box h1 {
+      font-family:'Cormorant Garamond', Georgia, serif;
+      font-size:2rem; font-weight:500; margin-bottom:.35rem;
     }
-    .painel-box h1 { font-size:1.5rem; font-weight:900; margin-bottom:.5rem; }
-    .gradient-text {
-      background:linear-gradient(to right,#c084fc,#e879f9);
-      -webkit-background-clip:text; background-clip:text; color:transparent;
+    .painel-box h1 em {
+      font-family:'Cormorant Garamond', Georgia, serif;
+      font-style:italic;
+      color:#c4b5fd;
     }
-    #usuario { color:#9ca3af; font-size:.875rem; margin-bottom:1.75rem; }
+    #usuario { font-family:'Cormorant Garamond', Georgia, serif; font-style:italic; color:#a8a2b8; font-size:1.05rem; margin-bottom:1.85rem; }
     .painel-box button, .painel-box a.btn {
-      display:block; width:100%; padding:.85rem;
-      border-radius:9999px; font-size:.95rem; font-weight:600;
-      cursor:pointer; border:none; margin-bottom:.85rem;
+      display:block; width:100%; padding:.9rem;
+      border-radius:2px; font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; font-weight:600;
+      cursor:pointer; border:none; margin-bottom:.75rem;
       transition:.2s; text-decoration:none;
     }
-    .btn-primary { background:linear-gradient(to right,#9333ea,#d946ef); color:#fff; }
-    .btn-primary:hover { box-shadow:0 0 25px rgba(168,85,247,.7); }
-    .btn-outline { background:transparent; border:1px solid rgba(168,85,247,.5); color:#fff; }
-    .btn-outline:hover { background:rgba(168,85,247,.1); }
-    .btn-sair { background:transparent; border:1px solid rgba(255,80,80,.4); color:#ff8080; }
-    .btn-sair:hover { background:rgba(255,80,80,.1); }
+    .btn-primary {
+      background:#dcd3f2;
+      border:1px solid #dcd3f2 !important;
+      color:#0b0a0f;
+    }
+    .btn-primary:hover { background:#ece6fa; }
+    .btn-outline { background:transparent; border:1px solid rgba(255,255,255,.12) !important; color:#f4f2f8; }
+    .btn-outline:hover { border-color:#c4b5fd !important; color:#c4b5fd; }
+    .btn-sair { background:transparent; border:1px solid rgba(248,113,113,.3) !important; color:#f87171; }
+    .btn-sair:hover { background:rgba(248,113,113,.08); }
   </style>
 </head>
 <body>
   <div class="painel-box">
-    <h1>Bem-vindo(a)! <span class="gradient-text">🎓</span></h1>
+    <h1>Bem-vindo(a) ao <em>Lemma</em></h1>
     <p id="usuario"></p>
 
-    <a href="cronometro.html" class="btn btn-primary">⏱️ Cronômetro de Estudos</a>
-    <a href="ranking.html" class="btn btn-outline">🏆 Ranking</a>
+    <a href="cronometro.html" class="btn btn-primary">Cronômetro de Estudos →</a>
+    <a href="ranking.html" class="btn btn-outline">Ranking</a>
     <a href="perfil.html" class="btn btn-outline">Meu Perfil</a>
     <a href="index.html" class="btn btn-outline">← Tela principal</a>
     <button class="btn-sair" onclick="sair()">Sair da conta</button>
@@ -67,5 +71,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
+  <script src="cursor.js"></script>
 </body>
 </html>

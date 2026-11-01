@@ -99,7 +99,7 @@ async function salvarPerfil() {
   });
 
   if (error) { msg.textContent = 'Erro: ' + error.message; msg.style.color = '#ff8080'; }
-  else { msg.textContent = 'Perfil salvo! ✅'; msg.style.color = '#4ade80'; }
+  else { msg.textContent = 'Perfil salvo com sucesso.'; msg.style.color = '#4ade80'; }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -121,7 +121,7 @@ async function atualizarBotaoEntrar() {
   if (!user) return;
 
   const { data } = await db.from('perfis').select('avatar_url').eq('id', user.id).single();
-  const foto = (data && data.avatar_url) ? data.avatar_url : 'https://via.placeholder.com/40?text=%F0%9F%91%A4';
+  const foto = (data && data.avatar_url) ? data.avatar_url : "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%2316131f'/%3E%3Ccircle cx='20' cy='15' r='6' fill='%23c4b5fd'/%3E%3Cpath d='M9 34c0-6 5-10 11-10s11 4 11 10' fill='%23c4b5fd'/%3E%3C/svg%3E";
 
   const fotoHTML = `
     <a href="perfil.html" title="Meu Perfil">
@@ -185,7 +185,7 @@ function montarSelectAssuntos() {
   sel.addEventListener('change', () => {
     const info = document.getElementById('arquivoInfo');
     const opt = sel.selectedOptions[0];
-    info.textContent = opt.dataset.arquivo ? `📄 Arquivo alvo: ${opt.dataset.arquivo}` : '';
+    info.textContent = opt.dataset.arquivo ? `Arquivo alvo: ${opt.dataset.arquivo}` : '';
   });
 }
 
@@ -212,14 +212,14 @@ function carregarAtual() {
         .replace(/,\s*]/g, ']');         // vírgula sobrando antes do ]
       apostilasAtuais = JSON.parse(jsonLike);
     } catch (e) {
-      msg.textContent = '⚠️ Não consegui ler o array. Verifique se colou certo.';
+      msg.textContent = 'Não foi possível ler o array. Verifique a formatação.';
       msg.style.color = '#ff8080';
       return;
     }
   }
 
   atualizarSelectPosicao();
-  msg.textContent = `✅ ${apostilasAtuais.length} apostila(s) carregada(s).`;
+  msg.textContent = `${apostilasAtuais.length} apostila(s) carregada(s).`;
   msg.style.color = '#4ade80';
 }
 
@@ -255,7 +255,7 @@ function gerar() {
 
   mostrarResultado(sel);
   atualizarSelectPosicao();
-  msg.textContent = '✅ Código gerado abaixo!';
+  msg.textContent = 'Código gerado abaixo.';
   msg.style.color = '#4ade80';
 }
 
@@ -272,7 +272,7 @@ function removerApostila() {
   apostilasAtuais.splice(i, 1);
   mostrarResultado(sel);
   atualizarSelectPosicao();
-  msg.textContent = '🗑️ Apostila removida do array. Copie o código atualizado.';
+  msg.textContent = 'Apostila removida do array. Copie o código atualizado.';
   msg.style.color = '#4ade80';
 }
 
@@ -293,7 +293,7 @@ function copiar() {
   ta.select();
   navigator.clipboard.writeText(ta.value);
   const msg = document.getElementById('mensagem');
-  msg.textContent = '📋 Copiado!';
+  msg.textContent = 'Copiado.';
   msg.style.color = '#4ade80';
 }
 

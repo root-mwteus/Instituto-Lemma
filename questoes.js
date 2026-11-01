@@ -164,7 +164,7 @@ function renderMais() {
         <div class="enunciado">${escapar(q.enunciado)}</div>
         ${q.imagem_url ? `<img src="${q.imagem_url}" alt="imagem da questão" loading="lazy">` : ''}
         ${corpoResposta}
-        ${q.explicacao ? `<div class="explicacao">💡 ${escapar(q.explicacao)}</div>` : ''}
+        ${q.explicacao ? `<div class="explicacao"><strong>Resolução:</strong> ${escapar(q.explicacao)}</div>` : ''}
         <div class="stats">${total ? `${taxa}% de acerto · ${total} resposta(s)` : 'Ainda sem respostas'}</div>
       </div>
     `;
@@ -254,10 +254,10 @@ lista.addEventListener('click', e => {
   const correta = questao.dataset.correta;
   const res = box.querySelector('.resultado-soma');
   if (valor === correta) {
-    res.textContent = '✅ Correto!';
+    res.textContent = 'Correto.';
     res.style.color = '#4ade80';
   } else {
-    res.textContent = `❌ Errado. Resposta correta: ${correta}`;
+    res.textContent = `Incorreto. Resposta correta: ${correta}`;
     res.style.color = '#f87171';
   }
 });

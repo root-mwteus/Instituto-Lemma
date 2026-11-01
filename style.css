@@ -1,8 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap');
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Segoe UI', sans-serif;
+  font-family: 'Inter', sans-serif;
 }
 
 body {
@@ -10,48 +12,96 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  padding: 1.5rem;
+  background: #0b0a0f;
+  color: #f4f2f8;
 }
 
 .login-box {
-  background: #fff;
-  padding: 40px;
-  border-radius: 16px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-  width: 90%;
-  max-width: 360px;
+  position: relative;
+  background: #110f18;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  padding: 2.75rem 2.25rem;
+  border-radius: 2px;
+  width: 100%;
+  max-width: 400px;
   text-align: center;
 }
 
-.login-box h1 { color: #333; margin-bottom: 5px; }
-.login-box h2 { color: #667eea; font-size: 16px; margin-bottom: 25px; font-weight: normal; }
+.login-box h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: #f4f2f8;
+  font-size: 2rem;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.login-box h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  color: #a8a2b8;
+  font-size: 1.1rem;
+  margin-bottom: 1.85rem;
+  font-weight: 400;
+}
 
 .login-box input {
   width: 100%;
-  padding: 12px;
-  margin-bottom: 15px;
-  border: 2px solid #eee;
-  border-radius: 8px;
-  font-size: 15px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+  background: #0b0a0f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+  font-size: 0.92rem;
+  color: #fff;
   outline: none;
+  transition: border-color 0.2s;
 }
 
-.login-box input:focus { border-color: #667eea; }
+.login-box input::placeholder {
+  color: #6e687f;
+}
+
+.login-box input:focus {
+  border-color: #c4b5fd;
+}
 
 .login-box button {
   width: 100%;
-  padding: 12px;
-  background: #667eea;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
+  padding: 0.95rem;
+  background: #dcd3f2;
+  color: #0b0a0f;
+  border: 1px solid #dcd3f2;
+  border-radius: 2px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: 0.3s;
+  transition: background 0.2s;
 }
 
-.login-box button:hover { background: #5568d3; }
+.login-box button:hover {
+  background: #ece6fa;
+}
 
-.login-box .link { margin-top: 15px; font-size: 14px; color: #666; }
-.login-box .link a { color: #667eea; text-decoration: none; font-weight: bold; }
-#mensagem { margin-top: 15px; font-size: 14px; }
+.login-box .link {
+  margin-top: 1.35rem;
+  font-size: 0.85rem;
+  color: #a8a2b8;
+}
+
+.login-box .link a {
+  color: #f4f2f8;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-box .link a:hover {
+  text-decoration: underline;
+}
+
+#mensagem {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+}

@@ -13,20 +13,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Instituto LEMMA — Comunidade de Estudos</title>
-  <meta name="description" content="Apostilas autorais e vídeo aulas para você dominar o conhecimento." />
+  <meta name="description" content="Apostilas autorais, banco de questões, revista científica e vídeo aulas para você dominar o conhecimento." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="home.css" />
 </head>
 <body>
   <header class="header">
     <nav class="nav">
-      <div class="logo"><span>LEMMA</span></div>
+      <div class="logo">
+        <a href="#inicio">
+         
+          <span>Instituto Lemma</span>
+        </a>
+      </div>
       <ul class="nav-links">
         <li><a href="#inicio">Início</a></li>
         <li><a href="#materias">Apostilas</a></li>
         <li><a href="questoes.html">Questões</a></li>
-        <a href="cronometro.html">Cronômetro</a>
+        <li><a href="cronometro.html">Cronômetro</a></li>
         <li><a href="#revista">Revista</a></li>
         <li><a href="#videos">Vídeo Aulas</a></li>
         <li><a href="#sobre">Sobre</a></li>
@@ -42,6 +49,8 @@
       <li><a href="#inicio">Início</a></li>
       <li><a href="#materias">Apostilas</a></li>
       <li><a href="questoes.html">Questões</a></li>
+      <li><a href="cronometro.html">Cronômetro</a></li>
+      <li><a href="#revista">Revista</a></li>
       <li><a href="#videos">Vídeo Aulas</a></li>
       <li><a href="#sobre">Sobre</a></li>
       <li id="areaEntrarMobile"><a href="login.html" class="btn-entrar-mobile">Entrar</a></li>
@@ -49,75 +58,155 @@
   </header>
 
   <section id="inicio" class="hero">
-    <div class="hero-glow"></div>
-    <div class="hero-content">
-      <span class="badge">Comunidade de Estudos</span>
-      <h1>Instituto <span class="gradient-text">LEMMA</span></h1>
-      <p>Apostilas autorais e vídeo aulas pra você dominar o conhecimento. Estude no seu ritmo, com material de verdade.</p>
-      <div class="hero-btns">
-        <a href="#materias" class="btn-primary">Ver Apostilas</a>
-        <a href="#videos" class="btn-outline">Assistir Aulas</a>
+    <div class="hero-container">
+      <div class="hero-top-layout">
+        <div class="hero-main">
+          <span class="editorial-kicker">Comunidade de Estudos · ITA · IME · Olimpíadas</span>
+
+          <h1>
+            Instituto <em>Lemma</em>
+          </h1>
+
+          <p class="hero-lead">
+            Apostilas autorais, banco de questões comentadas, provas militares resolvidas
+            e vídeo aulas construídas com rigor para quem busca excelência em Ciências Exatas.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#materias" class="btn-solid">Ver o Acervo Didático <span>→</span></a>
+            <a href="questoes.html" class="btn-text-link">Praticar no Banco de Questões <span>→</span></a>
+          </div>
+        </div>
+
+        <!-- Gravura de Évariste Galois integrada ao fundo à direita -->
+        <div class="hero-galois-wrap" aria-hidden="true">
+          <div class="hero-galois-artwork" id="galoisArtwork">
+            <svg class="galois-eyes-svg" viewBox="0 0 896 1200" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <clipPath id="galoisLeftEyeClip">
+                  <polygon points="258,491 268,482.5 281,477 296,475.5 312,477 326,483.5 338,493 349,504 336,509.5 320,513 303,514 284,511 270,503.5" />
+                </clipPath>
+                <clipPath id="galoisRightEyeClip">
+                  <polygon points="454,502 466,490.5 480,480.5 497,475 515,474.5 533,477 548,484 559,493.5 546,504.5 531,511 512,513 492,511.5 474,506" />
+                </clipPath>
+              </defs>
+
+              <g clip-path="url(#galoisLeftEyeClip)">
+                <image id="galoisEyeLeft" href="galois-eye-left.png" x="240" y="464" width="126" height="62" />
+              </g>
+
+              <g clip-path="url(#galoisRightEyeClip)">
+                <image id="galoisEyeRight" href="galois-eye-right.png" x="440" y="462" width="136" height="64" />
+              </g>
+            </svg>
+            <img src="galois-etching.png" alt="" class="galois-etching-img" />
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-metrics-bar">
+        <a href="#materias" class="hero-metric-item">
+          <span class="hero-metric-num">26</span>
+          <span class="hero-metric-label">Apostilas Autorais</span>
+          <span class="hero-metric-desc">Matemática, Física e Química</span>
+        </a>
+        <a href="provas.html" class="hero-metric-item">
+          <span class="hero-metric-num">07</span>
+          <span class="hero-metric-label">Bancas Militares</span>
+          <span class="hero-metric-desc">ITA, IME, AFA, EFOMM, CN e mais</span>
+        </a>
+        <a href="questoes.html" class="hero-metric-item">
+          <span class="hero-metric-num">13</span>
+          <span class="hero-metric-label">Frentes de Estudo</span>
+          <span class="hero-metric-desc">Do fundamento ao nível olímpico</span>
+        </a>
+        <a href="#revista" class="hero-metric-item">
+          <span class="hero-metric-num">#01</span>
+          <span class="hero-metric-label">Revista Científica</span>
+          <span class="hero-metric-desc">Demonstrações e problemas</span>
+        </a>
       </div>
     </div>
   </section>
 
   <section id="materias" class="section">
-    <h2>Apostilas por Matéria</h2>
-    <p class="section-sub">Material autoral, organizado por área de estudo.</p>
-    <div class="grid grid-3" id="materiasGrid"></div>
-  </section>
-
-  <!-- REVISTA LEMMA -->
-  <section id="revista" class="section">
-    <h2>Revista LEMMA</h2>
-    <p class="section-sub">Nossas edições autorais com artigos, curiosidades e conteúdo exclusivo.</p>
-    <div class="grid grid-3" id="revistaGrid"></div>
-  </section>
-
-  <section id="videos" class="section sobre">
-    <h2>Vídeo Aulas</h2>
-    <p class="section-sub">Aprenda mais no nosso canal do YouTube — aulas completas e conteúdo exclusivo esperando por você.</p>
-    <a href="https://youtube.com/@institutolemma?si=usPlW-79VQRjbL6X"
-        target="_blank" rel="noopener noreferrer" class="btn-primary">
-      ▶ Acessar canal no YouTube
-    </a>
-  </section>
-
-  <section id="sobre" class="section sobre">
-    <h2>Sobre a Comunidade</h2>
-    <p class="sobre-text">
-      O Instituto LEMMA é uma comunidade de estudos que reúne apostilas autorais
-      e vídeo aulas para transformar a forma como você aprende. Nosso propósito é
-      o compartilhamento de questões, materiais e dúvidas, sempre com foco no estudo
-      e no crescimento acadêmico coletivo.
-    </p>
-
-    <div class="regras">
-      <h3 class="gradient-text">Diretrizes da Comunidade</h3>
-      <p class="regras-intro">Para manter um ambiente saudável e produtivo, é expressamente proibido:</p>
-      <ul>
-        <li>Qualquer tipo de pornografia ou conteúdo sugestivo;</li>
-        <li>Divulgação ou propaganda de cursos, incluindo envio de links — é permitido apenas relatar experiências pessoais de forma pontual, salvo autorização expressa da diretoria;</li>
-        <li>Envio de conteúdos totalmente fora do escopo acadêmico e do estudo.</li>
-      </ul>
+    <div class="section-header">
+      <span class="editorial-kicker">Acervo Didático</span>
+      <h2>Apostilas por <em>Matéria</em></h2>
+      <p class="section-sub">Material autoral, organizado por área de estudo e nível de aprofundamento.</p>
     </div>
-    <a href="https://chat.whatsapp.com/Fwg4E4zXnN8IGD5kyDma80"
-        target="_blank" rel="noopener noreferrer" class="btn-primary" style="margin-top:2rem;display:inline-block;">
-      💬 Entrar na Comunidade
-    </a>
+    <div class="grid grid-4" id="materiasGrid"></div>
   </section>
 
-  <section class="section">
+  <!-- REVISTA LEMMA — FULL EDITORIAL REDESIGN -->
+  <section id="revista" class="section">
+    <div id="revistaGrid"></div>
+  </section>
+
+  <section id="videos" class="section">
+    <div class="editorial-two-col">
+      <div>
+        <span class="editorial-kicker">Aulas Abertas</span>
+        <h2>Vídeo <em>Aulas</em></h2>
+      </div>
+      <div>
+        <p class="sobre-text" style="margin-bottom: 2rem;">
+          Aprenda mais no nosso canal do YouTube — aulas completas, resoluções comentadas
+          e conteúdo exclusivo esperando por você.
+        </p>
+        <a href="https://youtube.com/@institutolemma?si=usPlW-79VQRjbL6X"
+            target="_blank" rel="noopener noreferrer" class="btn-solid">
+          Acessar Canal no YouTube <span>→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre" class="section">
+    <div class="editorial-two-col">
+      <div>
+        <span class="editorial-kicker">Nossa Missão</span>
+        <h2>Sobre a <em>Comunidade</em></h2>
+        <p class="sobre-text" style="margin-top: 1.25rem;">
+          O Instituto LEMMA é uma comunidade de estudos que reúne apostilas autorais
+          e vídeo aulas para transformar a forma como você aprende. Nosso propósito é
+          o compartilhamento de questões, materiais e dúvidas, sempre com foco no estudo
+          e no crescimento acadêmico coletivo.
+        </p>
+        <a href="https://chat.whatsapp.com/Fwg4E4zXnN8IGD5kyDma80"
+            target="_blank" rel="noopener noreferrer" class="btn-solid" style="margin-top: 2rem;">
+          Entrar na Comunidade <span>→</span>
+        </a>
+      </div>
+
+      <div class="regras" style="margin-top: 0;">
+        <h3>Diretrizes da Comunidade</h3>
+        <p class="regras-intro">Para manter um ambiente saudável e produtivo, é expressamente proibido:</p>
+        <ul>
+          <li>Qualquer tipo de pornografia ou conteúdo sugestivo;</li>
+          <li>Divulgação ou propaganda de cursos, incluindo envio de links — é permitido apenas relatar experiências pessoais de forma pontual, salvo autorização expressa da diretoria;</li>
+          <li>Envio de conteúdos totalmente fora do escopo acadêmico e do estudo.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-empty-guard">
     <h2>Apostilas</h2>
-    <div id="listaApostilas" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));"></div>
+    <div id="listaApostilas" class="grid grid-4"></div>
   </section>
 
   <footer class="footer">
-    © <span id="ano"></span> Instituto LEMMA. Todos os direitos reservados.
+    <div>© <span id="ano"></span> Instituto LEMMA · Todos os direitos reservados.</div>
+    <div class="footer-mcode">
+      <span>Desenvolvido por</span>
+      <img src="mcode-logo.svg" alt="MCode" />
+    </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
   <script src="home.js"></script>
+  <script src="cursor.js"></script>
 </body>
 </html>

@@ -10,58 +10,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ranking - Instituto LEMMA</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <title>Ranking — Instituto LEMMA</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
     body {
       display:flex; justify-content:center; align-items:flex-start;
-      min-height:100vh; padding:2rem 1.5rem; background:#000; color:#fff;
+      min-height:100vh; padding:2.5rem 1.5rem; background:#0b0a0f; color:#f4f2f8;
     }
     .card {
-      position:relative; background:rgba(255,255,255,.05);
-      border:1px solid rgba(168,85,247,.3); padding:2rem 1.5rem;
-      border-radius:1.25rem; width:100%; max-width:460px;
-      backdrop-filter:blur(12px);
+      position:relative;
+      background:#110f18;
+      border:1px solid rgba(255,255,255,.11); padding:2.5rem 1.85rem;
+      border-radius:2px; width:100%; max-width:460px;
     }
-    .card::before {
-      content:''; position:absolute; inset:0; z-index:-1;
-      background:radial-gradient(circle at 50% 0%, rgba(168,85,247,.25), transparent 70%);
+    h1 {
+      font-family:'Cormorant Garamond', Georgia, serif;
+      font-size:2rem; font-weight:500; text-align:center; margin-bottom:.25rem;
     }
-    h1 { font-size:1.5rem; font-weight:900; text-align:center; margin-bottom:.25rem; }
-    .sub { text-align:center; color:#9ca3af; font-size:.85rem; margin-bottom:1.75rem; }
-    .gradient-text {
-      background:linear-gradient(to right,#c084fc,#e879f9);
-      -webkit-background-clip:text; background-clip:text; color:transparent;
+    .sub {
+      font-family:'Cormorant Garamond', Georgia, serif;
+      font-style:italic;
+      text-align:center; color:#a8a2b8; font-size:1.05rem; margin-bottom:1.85rem;
+    }
+    h1 em {
+      font-family:'Cormorant Garamond', Georgia, serif;
+      font-style:italic;
+      color:#c4b5fd;
     }
     .linha {
       display:flex; align-items:center; gap:.85rem;
-      padding:.75rem .85rem; border-radius:.75rem;
-      background:rgba(255,255,255,.04); margin-bottom:.6rem;
-      border:1px solid transparent; transition:.2s;
+      padding:.75rem .95rem; border-radius:2px;
+      background:#0b0a0f; margin-bottom:.6rem;
+      border:1px solid rgba(255,255,255,.1); transition:.2s;
     }
-    .linha:hover { border-color:rgba(168,85,247,.4); }
-    .pos { font-weight:900; font-size:1rem; width:1.75rem; text-align:center; color:#9ca3af; }
+    .linha:hover { border-color:rgba(196,181,253,.4); }
+    .pos { font-family:'Cormorant Garamond', Georgia, serif; font-weight:600; font-size:1.15rem; width:1.75rem; text-align:center; color:#a8a2b8; }
     .top1 .pos, .top2 .pos, .top3 .pos { color:#fff; }
-    .top1 { background:linear-gradient(90deg,rgba(217,119,6,.25),transparent); }
-    .top2 { background:linear-gradient(90deg,rgba(148,163,184,.25),transparent); }
-    .top3 { background:linear-gradient(90deg,rgba(120,53,15,.25),transparent); }
+    .top1 { border-color:rgba(196,181,253,.45); background:#16131f; }
     .foto {
-      width:42px; height:42px; border-radius:50%; object-fit:cover;
-      border:2px solid transparent;
-      background:linear-gradient(#111,#111) padding-box,
-                linear-gradient(135deg,#9333ea,#d946ef) border-box;
+      width:40px; height:40px; border-radius:50%; object-fit:cover;
+      border:1px solid rgba(255,255,255,.22);
     }
-    .nome { flex:1; font-weight:600; font-size:.95rem; }
-    .tempo { color:#c084fc; font-weight:700; font-size:.9rem; }
-    .vazio { text-align:center; color:#6b7280; padding:2rem 0; font-size:.9rem; }
-    .voltar { display:block; text-align:center; margin-top:1.5rem; color:#c084fc; text-decoration:none; font-size:.85rem; font-weight:600; }
-    .voltar:hover { text-decoration:underline; }
+    .nome { flex:1; font-family:'Cormorant Garamond', Georgia, serif; font-weight:500; font-size:1.15rem; }
+    .tempo { color:#c4b5fd; font-weight:600; font-size:.82rem; letter-spacing:.05em; }
+    .vazio { font-family:'Cormorant Garamond', Georgia, serif; font-style:italic; text-align:center; color:#a8a2b8; padding:2rem 0; font-size:1.1rem; }
+    .voltar { display:block; text-align:center; margin-top:1.5rem; color:#6e687f; text-decoration:none; font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; font-weight:600; }
+    .voltar:hover { color:#c4b5fd; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>🏆 Ranking <span class="gradient-text">de Estudos</span></h1>
+    <h1>Ranking <em>de Estudos</em></h1>
     <p class="sub">Top 10 alunos que mais estudaram</p>
 
     <div id="lista"><p class="vazio">Carregando...</p></div>
@@ -72,5 +73,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
   <script src="ranking.js"></script>
+  <script src="cursor.js"></script>
 </body>
 </html>
