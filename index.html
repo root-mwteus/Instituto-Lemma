@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DF5L2E6KL7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DF5L2E6KL7');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instituto LEMMA — Comunidade de Estudos</title>
+  <meta name="description" content="Apostilas autorais e vídeo aulas para você dominar o conhecimento." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="nav">
+      <div class="logo"><span>LEMMA</span></div>
+      <ul class="nav-links">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#materias">Apostilas</a></li>
+        <li><a href="questoes.html">Questões</a></li>
+        <a href="cronometro.html">Cronômetro</a>
+        <li><a href="#revista">Revista</a></li>
+        <li><a href="#videos">Vídeo Aulas</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+      </ul>
+      <div class="nav-actions">
+        <span id="areaEntrar"><a href="login.html" class="btn-entrar">Entrar</a></span>
+        <button class="hamburguer" id="hamburguer" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+    <ul class="mobile-menu" id="mobileMenu">
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#materias">Apostilas</a></li>
+      <li><a href="questoes.html">Questões</a></li>
+      <li><a href="#videos">Vídeo Aulas</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li id="areaEntrarMobile"><a href="login.html" class="btn-entrar-mobile">Entrar</a></li>
+    </ul>
+  </header>
+
+  <section id="inicio" class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <span class="badge">Comunidade de Estudos</span>
+      <h1>Instituto <span class="gradient-text">LEMMA</span></h1>
+      <p>Apostilas autorais e vídeo aulas pra você dominar o conhecimento. Estude no seu ritmo, com material de verdade.</p>
+      <div class="hero-btns">
+        <a href="#materias" class="btn-primary">Ver Apostilas</a>
+        <a href="#videos" class="btn-outline">Assistir Aulas</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="materias" class="section">
+    <h2>Apostilas por Matéria</h2>
+    <p class="section-sub">Material autoral, organizado por área de estudo.</p>
+    <div class="grid grid-3" id="materiasGrid"></div>
+  </section>
+
+  <!-- REVISTA LEMMA -->
+  <section id="revista" class="section">
+    <h2>Revista LEMMA</h2>
+    <p class="section-sub">Nossas edições autorais com artigos, curiosidades e conteúdo exclusivo.</p>
+    <div class="grid grid-3" id="revistaGrid"></div>
+  </section>
+
+  <section id="videos" class="section sobre">
+    <h2>Vídeo Aulas</h2>
+    <p class="section-sub">Aprenda mais no nosso canal do YouTube — aulas completas e conteúdo exclusivo esperando por você.</p>
+    <a href="https://youtube.com/@institutolemma?si=usPlW-79VQRjbL6X"
+        target="_blank" rel="noopener noreferrer" class="btn-primary">
+      ▶ Acessar canal no YouTube
+    </a>
+  </section>
+
+  <section id="sobre" class="section sobre">
+    <h2>Sobre a Comunidade</h2>
+    <p class="sobre-text">
+      O Instituto LEMMA é uma comunidade de estudos que reúne apostilas autorais
+      e vídeo aulas para transformar a forma como você aprende. Nosso propósito é
+      o compartilhamento de questões, materiais e dúvidas, sempre com foco no estudo
+      e no crescimento acadêmico coletivo.
+    </p>
+
+    <div class="regras">
+      <h3 class="gradient-text">Diretrizes da Comunidade</h3>
+      <p class="regras-intro">Para manter um ambiente saudável e produtivo, é expressamente proibido:</p>
+      <ul>
+        <li>Qualquer tipo de pornografia ou conteúdo sugestivo;</li>
+        <li>Divulgação ou propaganda de cursos, incluindo envio de links — é permitido apenas relatar experiências pessoais de forma pontual, salvo autorização expressa da diretoria;</li>
+        <li>Envio de conteúdos totalmente fora do escopo acadêmico e do estudo.</li>
+      </ul>
+    </div>
+    <a href="https://chat.whatsapp.com/Fwg4E4zXnN8IGD5kyDma80"
+        target="_blank" rel="noopener noreferrer" class="btn-primary" style="margin-top:2rem;display:inline-block;">
+      💬 Entrar na Comunidade
+    </a>
+  </section>
+
+  <section class="section">
+    <h2>Apostilas</h2>
+    <div id="listaApostilas" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));"></div>
+  </section>
+
+  <footer class="footer">
+    © <span id="ano"></span> Instituto LEMMA. Todos os direitos reservados.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>

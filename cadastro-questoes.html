@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de Questões - Instituto LEMMA</title>
+  <link rel="stylesheet" href="cadastro-questoes.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Cadastrar Questão</h1>
+
+    <form id="form-questao">
+      <div class="linha">
+        <label>Instituição
+          <input type="text" id="instituicao" placeholder="Ex: ENEM, FUVEST">
+        </label>
+
+        <label>Ano
+          <input type="number" id="ano" placeholder="Ex: 2024" min="1900" max="2100">
+        </label>
+      </div>
+
+      <div class="linha">
+        <label>Matéria
+          <input type="text" id="materia" required placeholder="Ex: Matemática">
+        </label>
+
+        <label>Assunto
+          <input type="text" id="assunto" required placeholder="Ex: Álgebra">
+        </label>
+      </div>
+
+      <label>Enunciado
+        <textarea id="enunciado" rows="4" required></textarea>
+      </label>
+
+      <label>Imagem da questão (opcional)
+        <input type="file" id="imagem" accept="image/*">
+      </label>
+      <img id="preview" alt="pré-visualização" style="display:none; max-width:100%; border-radius:8px;">
+
+      <label>Tipo de questão
+        <select id="tipo">
+          <option value="5alt">Múltipla escolha (5 alternativas)</option>
+          <option value="4alt">Múltipla escolha (4 alternativas)</option>
+          <option value="vf">Verdadeiro ou Falso</option>
+          <option value="discursiva">Discursiva</option>
+          <option value="somatorio">Somatório (afirmativas com pontos)</option>
+        </select>
+      </label>
+
+      <!-- Múltipla escolha -->
+      <div id="bloco-alternativas" class="alternativas">
+        <label>A <input type="text" id="altA"></label>
+        <label>B <input type="text" id="altB"></label>
+        <label>C <input type="text" id="altC"></label>
+        <label>D <input type="text" id="altD"></label>
+        <label id="linhaE">E <input type="text" id="altE"></label>
+      </div>
+
+      <!-- Correta (múltipla escolha) -->
+      <label id="bloco-correta">Alternativa correta
+        <select id="correta">
+          <option value="A">A</option>
+          <option value="B">B</option>
+          <option value="C">C</option>
+          <option value="D">D</option>
+          <option value="E">E</option>
+        </select>
+      </label>
+
+      <!-- Verdadeiro ou Falso -->
+      <label id="bloco-vf" style="display:none;">Resposta correta
+        <select id="respostaVF">
+          <option value="V">Verdadeiro</option>
+          <option value="F">Falso</option>
+        </select>
+      </label>
+
+      <!-- Discursiva -->
+      <label id="bloco-discursiva" style="display:none;">Resposta esperada / gabarito
+        <textarea id="respostaDiscursiva" rows="3"></textarea>
+      </label>
+
+      <!-- Somatório -->
+      <div id="bloco-somatorio" style="display:none;">
+        <p style="font-size:13px; color:#555;">
+          Preencha as afirmativas e marque as corretas. A resposta é a <strong>soma</strong> dos números marcados.
+        </p>
+        <div class="alternativas" id="afirmativas-somatorio">
+          <label>01 <input type="text" class="soma-texto" data-valor="1"></label>
+          <label>02 <input type="text" class="soma-texto" data-valor="2"></label>
+          <label>04 <input type="text" class="soma-texto" data-valor="4"></label>
+          <label>08 <input type="text" class="soma-texto" data-valor="8"></label>
+          <label>16 <input type="text" class="soma-texto" data-valor="16"></label>
+          <label>32 <input type="text" class="soma-texto" data-valor="32"></label>
+        </div>
+        <div class="alternativas" id="checks-somatorio">
+          <label style="flex-direction:row; align-items:center; gap:8px;"><input type="checkbox" data-valor="1"> 01 correta</label>
+          <label style="flex-direction:row; align-items:center; gap:8px;"><input type="checkbox" data-valor="2"> 02 correta</label>
+          <label style="flex-direction:row; align-items:center; gap:8px;"><input type="checkbox" data-valor="4"> 04 correta</label>
+          <label style="flex-direction:row; align-items:center; gap:8px;"><input type="checkbox" data-valor="8"> 08 correta</label>
+          <label style="flex-direction:row; align-items:center; gap:8px;"><input type="checkbox" data-valor="16"> 16 correta</label>
+          <label style="flex-direction:row; align-items:center; gap:8px;"><input type="checkbox" data-valor="32"> 32 correta</label>
+        </div>
+        <p style="font-weight:600;">Soma correta: <span id="soma-resultado">0</span></p>
+      </div>
+
+      <label>Explicação
+        <textarea id="explicacao" rows="3"></textarea>
+      </label>
+
+      <label>Dificuldade
+        <select id="dificuldade">
+          <option value="facil">Fácil</option>
+          <option value="media" selected>Média</option>
+          <option value="dificil">Difícil</option>
+        </select>
+      </label>
+
+      <button type="submit">Salvar questão</button>
+    </form>
+
+    <p id="mensagem"></p>
+  </main>
+
+  <script type="module" src="cadastro-questoes.js"></script>
+</body>
+</html>

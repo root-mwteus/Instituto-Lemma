@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DF5L2E6KL7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DF5L2E6KL7');
+</script>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Instituto LEMMA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
+    body {
+      display:flex; justify-content:center; align-items:center;
+      min-height:100vh; padding:1.5rem; background:#000; color:#fff;
+    }
+    .login-box {
+      position:relative;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(168,85,247,.3);
+      padding:2.5rem 2rem; border-radius:1.25rem;
+      width:100%; max-width:380px; text-align:center;
+      backdrop-filter:blur(12px);
+    }
+    .login-box::before {
+      content:''; position:absolute; inset:0; z-index:-1;
+      background:radial-gradient(circle at 50% 0%, rgba(168,85,247,.25), transparent 70%);
+    }
+    .login-box h1 { font-size:1.5rem; font-weight:900; margin-bottom:.35rem; }
+    .gradient-text {
+      background:linear-gradient(to right,#c084fc,#e879f9);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .login-box h2 { font-size:.9rem; font-weight:400; color:#9ca3af; margin-bottom:1.75rem; }
+    .campo { position:relative; margin-bottom:1rem; }
+    .login-box input {
+      width:100%; padding:.85rem 1rem;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(168,85,247,.25);
+      border-radius:.6rem; font-size:.95rem; color:#fff; outline:none;
+      transition:.2s;
+    }
+    .login-box input::placeholder { color:#6b7280; }
+    .login-box input:focus { border-color:#c084fc; box-shadow:0 0 0 3px rgba(168,85,247,.15); }
+    .toggle-senha {
+      position:absolute; right:.9rem; top:50%; transform:translateY(-50%);
+      background:none; border:none; cursor:pointer; font-size:1.1rem; color:#9ca3af;
+    }
+    .btn-entrar {
+      width:100%; padding:.85rem; border:none; border-radius:9999px;
+      background:linear-gradient(to right,#9333ea,#d946ef);
+      color:#fff; font-size:.95rem; font-weight:600; cursor:pointer; transition:.2s;
+    }
+    .btn-entrar:hover { box-shadow:0 0 25px rgba(168,85,247,.7); }
+    .btn-entrar:disabled { opacity:.6; cursor:not-allowed; box-shadow:none; }
+    #mensagem { margin-top:1rem; font-size:.85rem; min-height:1.2em; }
+    .link { margin-top:1.25rem; font-size:.85rem; color:#9ca3af; }
+    .link a { color:#c084fc; font-weight:600; text-decoration:none; }
+    .link a:hover { text-decoration:underline; }
+    .voltar { display:inline-block; margin-top:1.5rem; font-size:.8rem; color:#6b7280; text-decoration:none; }
+    .voltar:hover { color:#c084fc; }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h1>Instituto <span class="gradient-text">LEMMA</span></h1>
+    <h2>Área do Aluno</h2>
+
+    <div class="campo">
+      <input type="email" id="email" placeholder="Seu e-mail" autocomplete="email">
+    </div>
+    <div class="campo">
+      <input type="password" id="senha" placeholder="Sua senha" autocomplete="current-password"
+             onkeydown="if(event.key==='Enter') fazerLogin()">
+      <button type="button" class="toggle-senha" onclick="verSenha(this)" aria-label="Mostrar senha">👁️</button>
+    </div>
+
+    <button class="btn-entrar" id="btnEntrar" onclick="fazerLogin()">Entrar</button>
+
+    <p id="mensagem"></p>
+    <p class="link">Não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+    <a href="index.html" class="voltar">← Voltar ao início</a>
+  </div>
+
+  <script>
+    function verSenha(btn){
+      const s = document.getElementById('senha');
+      const escondida = s.type === 'password';
+      s.type = escondida ? 'text' : 'password';
+      btn.textContent = escondida ? '🙈' : '👁️';
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>

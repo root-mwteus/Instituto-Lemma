@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cronômetro de Estudos - Instituto LEMMA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
+    body {
+      display:flex; justify-content:center; align-items:center;
+      min-height:100vh; padding:1.5rem; background:#000; color:#fff;
+    }
+    .card {
+      position:relative; background:rgba(255,255,255,.05);
+      border:1px solid rgba(168,85,247,.3); padding:2.5rem 2rem;
+      border-radius:1.25rem; width:100%; max-width:420px; text-align:center;
+      backdrop-filter:blur(12px);
+    }
+    .card::before {
+      content:''; position:absolute; inset:0; z-index:-1;
+      background:radial-gradient(circle at 50% 0%, rgba(168,85,247,.25), transparent 70%);
+    }
+    h1 { font-size:1.3rem; font-weight:900; margin-bottom:1.25rem; }
+    .gradient-text {
+      background:linear-gradient(to right,#c084fc,#e879f9);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    select {
+      width:100%; padding:.7rem 1rem; margin-bottom:1.5rem;
+      background:rgba(255,255,255,.05); border:1px solid rgba(168,85,247,.25);
+      border-radius:.6rem; color:#fff; font-size:.9rem; outline:none;
+    }
+    select option { background:#111; }
+    #display {
+      font-size:3.5rem; font-weight:900; letter-spacing:2px;
+      margin:1rem 0; font-variant-numeric:tabular-nums;
+    }
+    .botoes { display:flex; gap:.75rem; }
+    button {
+      flex:1; padding:.85rem; border:none; border-radius:9999px;
+      font-size:.9rem; font-weight:600; cursor:pointer; transition:.2s; color:#fff;
+    }
+    #btnPlay { background:linear-gradient(to right,#9333ea,#d946ef); }
+    #btnPlay:hover { box-shadow:0 0 25px rgba(168,85,247,.7); }
+    #btnStop { background:rgba(255,255,255,.1); }
+    #btnStop:hover { background:rgba(255,80,80,.3); }
+    button:disabled { opacity:.4; cursor:not-allowed; box-shadow:none; }
+    #hoje { margin-top:1.5rem; font-size:.9rem; color:#9ca3af; }
+    #hoje b { color:#c084fc; }
+    #msg { margin-top:.75rem; font-size:.85rem; min-height:1.2em; }
+    .voltar { display:inline-block; margin-top:1.25rem; color:#c084fc; text-decoration:none; font-size:.85rem; font-weight:600; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Cronômetro de <span class="gradient-text">Estudos</span></h1>
+
+    <select id="materia">
+      <option value="Matemática">Matemática</option>
+      <option value="Física">Física</option>
+      <option value="Química">Química</option>
+      <option value="Outros">Outros</option>
+    </select>
+
+    <div id="display">00:00:00</div>
+
+    <div class="botoes">
+      <button id="btnPlay" onclick="toggle()">Iniciar</button>
+      <button id="btnStop" onclick="parar()" disabled>Parar</button>
+    </div>
+
+    <p id="hoje">Hoje: <b>0min</b></p>
+    <p id="msg"></p>
+
+    <a href="painel.html" class="voltar">← Voltar ao painel</a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+  <script src="cronometro.js"></script>
+</body>
+</html>

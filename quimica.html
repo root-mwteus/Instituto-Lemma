@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DF5L2E6KL7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DF5L2E6KL7');
+</script>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Química — Instituto LEMMA</title>
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <section class="section">
+    <a href="index.html" class="btn-outline">← Voltar ao início</a>
+    <h2 class="gradient-text" style="margin-top:2rem;">Química</h2>
+    <p class="section-sub">Escolha um assunto para ver as apostilas.</p>
+    <div class="grid grid-3" id="assuntosGrid"></div>
+  </section>
+
+  <script>
+    const assuntos = [
+      { nome: 'Físico-Química',               cor: 'linear-gradient(135deg,#9333ea,#d946ef)', link: 'qui-fisico-quimica.html' },
+      { nome: 'Química Geral e Inorgânica',   cor: 'linear-gradient(135deg,#7c3aed,#a855f7)', link: 'qui-geral-inorganica.html' },
+      { nome: 'Química Orgânica',             cor: 'linear-gradient(135deg,#4f46e5,#7c3aed)', link: 'qui-organica.html' },
+    ];
+    document.getElementById('assuntosGrid').innerHTML = assuntos
+      .map((a) => `
+        <a href="${a.link}"  rel="noopener" class="card">
+          <div class="card-icon" style="background:${a.cor}"></div>
+          <h3>${a.nome}</h3>
+          <span class="acessar">Acessar →</span>
+        </a>`).join('');
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Questões — Instituto LEMMA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="questoes.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="nav">
+      <div class="logo"><a href="index.html"><span>LEMMA</span></a></div>
+      <ul class="nav-links">
+        <li><a href="index.html#inicio">Início</a></li>
+        <li><a href="index.html#materias">Apostilas</a></li>
+        <li><a href="index.html#revista">Revista</a></li>
+        <li><a href="index.html#videos">Vídeo Aulas</a></li>
+        <li><a href="index.html#sobre">Sobre</a></li>
+      </ul>
+      <div class="nav-actions">
+        <span id="areaEntrar"><a href="login.html" class="btn-entrar">Entrar</a></span>
+        <button class="hamburguer" id="hamburguer" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+    <ul class="mobile-menu" id="mobileMenu">
+      <li><a href="index.html#inicio">Início</a></li>
+      <li><a href="index.html#materias">Apostilas</a></li>
+      <li><a href="index.html#videos">Vídeo Aulas</a></li>
+      <li><a href="index.html#sobre">Sobre</a></li>
+      <li><a href="login.html" class="btn-entrar-mobile">Entrar</a></li>
+    </ul>
+  </header>
+
+  <section class="section questoes-section">
+    <h2>Banco de <span class="gradient-text">Questões</span></h2>
+    <p class="section-sub">Filtre, pratique e confira a resolução na hora.</p>
+
+    <div class="filtros">
+      <label>Instituição
+        <select id="f-instituicao"><option value="">Todas</option></select>
+      </label>
+      <label>Ano
+        <select id="f-ano"><option value="">Todos</option></select>
+      </label>
+      <label>Matéria
+        <select id="f-materia"><option value="">Todas</option></select>
+      </label>
+      <label>Dificuldade
+        <select id="f-dificuldade">
+          <option value="">Todas</option>
+          <option value="facil">Fácil</option>
+          <option value="media">Média</option>
+          <option value="dificil">Difícil</option>
+        </select>
+      </label>
+    </div>
+
+    <input id="busca" class="busca" type="search" placeholder="🔍 Buscar no enunciado..." />
+
+    <p id="contador" class="contador"></p>
+    <div id="lista"></div>
+    <button id="carregar-mais" class="btn-primary carregar-mais">Carregar mais</button>
+  </section>
+
+  <footer class="footer">
+    © <span id="ano"></span> Instituto LEMMA. Todos os direitos reservados.
+  </footer>
+
+  <script>
+    // menu mobile + ano
+    const hamburguer = document.getElementById('hamburguer');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburguer.addEventListener('click', () => {
+      hamburguer.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+    });
+    document.getElementById('ano').textContent = new Date().getFullYear();
+  </script>
+  <script type="module" src="questoes.js"></script>
+</body>
+</html>

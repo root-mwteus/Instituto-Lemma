@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DF5L2E6KL7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DF5L2E6KL7');
+</script>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mecânica Clássica — Instituto LEMMA</title>
+  <link rel="stylesheet" href="home.css">
+  <style>
+    html { scroll-behavior: smooth; }
+    .sumario {
+      border: 1px solid rgba(168,85,247,.25);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 3rem;
+      background: rgba(255,255,255,.03);
+    }
+    .sumario h3 { margin-bottom: 1rem; }
+    .sumario ul { list-style: none; padding: 0; line-height: 2.2; }
+    .sumario a { color: var(--purple-light); transition: .2s; }
+    .sumario a:hover { color: #fff; padding-left: .5rem; }
+    .apostila-item {
+      border: 1px solid rgba(168,85,247,.25);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      background: rgba(255,255,255,.03);
+      scroll-margin-top: 2rem;
+    }
+    .apostila-item h3 { font-size: 1.25rem; margin-bottom: 1rem; }
+    .drive-preview {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: .75rem;
+      border: 1px solid rgba(168,85,247,.3);
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <section class="section">
+    <a href="fisica.html" class="btn-outline">← Voltar para Física</a>
+    <h2 class="gradient-text" style="margin-top:2rem;">Mecânica Clássica</h2>
+    <p class="section-sub">Todas as apostilas autorais de Mecânica Clássica.</p>
+
+    <div class="sumario">
+      <h3 class="gradient-text">📚 Sumário</h3>
+      <ul id="sumarioList"></ul>
+    </div>
+
+    <div id="apostilasList"></div>
+  </section>
+
+  <script>
+    const apostilas = [
+      { titulo: 'Cinemática - Teoria', id: '1sJc0y2NnljjmF_mZ9hyx71KnTOGMN9Fy' },
+      { titulo: 'Leis de Newton - Teoria', id: '15IRv-0xW0w09OZ1N1UY6ai9fBpDVsigd' },
+      { titulo: 'Questões de Leis de Newton - Lista 01', id: '1kcD-nq8MYX70dfyjjbTq33IijqaVfWPM' },
+      { titulo: 'Problemas Selecionados de Leis de Newton - Lista 01', id: '10_WLjvij4Lxteynbrfa1MzQrch43wiSN' },
+      { titulo: 'Problemas Selecionados de Leis de Newton - Lista 02', id: '1USk59222JjmdBPUXrurA4XO8q5SM2EO9' },
+    ];
+
+    document.getElementById('sumarioList').innerHTML = apostilas
+      .map((a, i) => `<li><a href="#apostila-${i}">${a.titulo}</a></li>`).join('');
+
+    document.getElementById('apostilasList').innerHTML = apostilas
+      .map((a, i) => `
+        <div class="apostila-item" id="apostila-${i}">
+          <h3>${a.titulo}</h3>
+          <a href="https://drive.google.com/file/d/${a.id}/view"
+              rel="noopener" class="btn-primary">
+            📄 Abrir no Drive
+          </a>
+          <iframe class="drive-preview"
+            src="https://drive.google.com/file/d/${a.id}/preview"
+            allow="autoplay"></iframe>
+        </div>`).join('');
+  </script>
+</body>
+</html>
