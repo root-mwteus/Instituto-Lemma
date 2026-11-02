@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="css/home.css" />
 </head>
 <body>
   <header class="header">
@@ -32,14 +32,14 @@
       <ul class="nav-links">
         <li><a href="#inicio">Início</a></li>
         <li><a href="#materias">Apostilas</a></li>
-        <li><a href="questoes.html">Questões</a></li>
-        <li><a href="cronometro.html">Cronômetro</a></li>
+        <li><a href="pages/questoes.html">Questões</a></li>
+        <li><a href="pages/cronometro.html">Cronômetro</a></li>
         <li><a href="#revista">Revista</a></li>
         <li><a href="#videos">Vídeo Aulas</a></li>
         <li><a href="#sobre">Sobre</a></li>
       </ul>
       <div class="nav-actions">
-        <span id="areaEntrar"><a href="login.html" class="btn-entrar">Entrar</a></span>
+        <span id="areaEntrar"><a href="pages/login.html" class="btn-entrar">Entrar</a></span>
         <button class="hamburguer" id="hamburguer" aria-label="Abrir menu">
           <span></span><span></span><span></span>
         </button>
@@ -48,12 +48,12 @@
     <ul class="mobile-menu" id="mobileMenu">
       <li><a href="#inicio">Início</a></li>
       <li><a href="#materias">Apostilas</a></li>
-      <li><a href="questoes.html">Questões</a></li>
-      <li><a href="cronometro.html">Cronômetro</a></li>
+      <li><a href="pages/questoes.html">Questões</a></li>
+      <li><a href="pages/cronometro.html">Cronômetro</a></li>
       <li><a href="#revista">Revista</a></li>
       <li><a href="#videos">Vídeo Aulas</a></li>
       <li><a href="#sobre">Sobre</a></li>
-      <li id="areaEntrarMobile"><a href="login.html" class="btn-entrar-mobile">Entrar</a></li>
+      <li id="areaEntrarMobile"><a href="pages/login.html" class="btn-entrar-mobile">Entrar</a></li>
     </ul>
   </header>
 
@@ -74,7 +74,7 @@
 
           <div class="hero-actions">
             <a href="#materias" class="btn-solid">Ver o Acervo Didático <span>→</span></a>
-            <a href="questoes.html" class="btn-text-link">Praticar no Banco de Questões <span>→</span></a>
+            <a href="pages/questoes.html" class="btn-text-link">Praticar no Banco de Questões <span>→</span></a>
           </div>
         </div>
 
@@ -92,14 +92,14 @@
               </defs>
 
               <g clip-path="url(#galoisLeftEyeClip)">
-                <image id="galoisEyeLeft" href="galois-eye-left.png" x="240" y="464" width="126" height="62" />
+                <image id="galoisEyeLeft" href="assets/galois-eye-left.png" x="240" y="464" width="126" height="62" />
               </g>
 
               <g clip-path="url(#galoisRightEyeClip)">
-                <image id="galoisEyeRight" href="galois-eye-right.png" x="440" y="462" width="136" height="64" />
+                <image id="galoisEyeRight" href="assets/galois-eye-right.png" x="440" y="462" width="136" height="64" />
               </g>
             </svg>
-            <img src="galois-etching.png" alt="" class="galois-etching-img" />
+            <img src="assets/galois-etching.png" alt="" class="galois-etching-img" />
           </div>
         </div>
       </div>
@@ -110,12 +110,12 @@
           <span class="hero-metric-label">Apostilas Autorais</span>
           <span class="hero-metric-desc">Matemática, Física e Química</span>
         </a>
-        <a href="provas.html" class="hero-metric-item">
+        <a href="pages/provas/provas.html" class="hero-metric-item">
           <span class="hero-metric-num">07</span>
           <span class="hero-metric-label">Bancas Militares</span>
           <span class="hero-metric-desc">ITA, IME, AFA, EFOMM, CN e mais</span>
         </a>
-        <a href="questoes.html" class="hero-metric-item">
+        <a href="pages/questoes.html" class="hero-metric-item">
           <span class="hero-metric-num">13</span>
           <span class="hero-metric-label">Frentes de Estudo</span>
           <span class="hero-metric-desc">Do fundamento ao nível olímpico</span>
@@ -200,13 +200,13 @@
     <div>© <span id="ano"></span> Instituto LEMMA · Todos os direitos reservados.</div>
     <div class="footer-mcode">
       <span>Desenvolvido por</span>
-      <img src="mcode-logo.svg" alt="MCode" />
+      <img src="assets/mcode-logo.svg" alt="MCode" />
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js"></script>
-  <script src="home.js"></script>
-  <script src="cursor.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/cursor.js"></script>
 </body>
 </html>

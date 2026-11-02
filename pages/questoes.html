@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Questões — Instituto LEMMA</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/home.css" />
+  <link rel="stylesheet" href="../css/questoes.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="nav">
+      <div class="logo">
+        <a href="../index.html">
+          <svg class="logo-emblem" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="18,3 33,28 3,28" stroke="currentColor" stroke-width="1.4" fill="rgba(168,85,247,0.08)" />
+            <line x1="18" y1="3" x2="21" y2="28" stroke="currentColor" stroke-width="1.1" />
+            <line x1="3" y1="28" x2="26" y2="16" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 2" />
+            <circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.45" />
+          </svg>
+          <span>LEMMA</span>
+        </a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="../index.html#inicio">Início</a></li>
+        <li><a href="../index.html#materias">Apostilas</a></li>
+        <li><a href="cronometro.html">Cronômetro</a></li>
+        <li><a href="../index.html#revista">Revista</a></li>
+        <li><a href="../index.html#videos">Vídeo Aulas</a></li>
+        <li><a href="../index.html#sobre">Sobre</a></li>
+      </ul>
+      <div class="nav-actions">
+        <span id="areaEntrar"><a href="login.html" class="btn-entrar">Entrar</a></span>
+        <button class="hamburguer" id="hamburguer" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+    <ul class="mobile-menu" id="mobileMenu">
+      <li><a href="../index.html#inicio">Início</a></li>
+      <li><a href="../index.html#materias">Apostilas</a></li>
+      <li><a href="cronometro.html">Cronômetro</a></li>
+      <li><a href="../index.html#revista">Revista</a></li>
+      <li><a href="../index.html#videos">Vídeo Aulas</a></li>
+      <li><a href="../index.html#sobre">Sobre</a></li>
+      <li><a href="login.html" class="btn-entrar-mobile">Entrar</a></li>
+    </ul>
+  </header>
+
+  <section class="section questoes-section">
+    <span class="editorial-kicker">Treinamento &amp; Prática</span>
+    <h2>Banco de <em>Questões</em></h2>
+    <p class="section-sub" style="margin-bottom:2.25rem;">Filtre por banca, ano e matéria, pratique e confira a resolução comentada.</p>
+
+    <div class="filtros">
+      <label>Instituição
+        <select id="f-instituicao"><option value="">Todas</option></select>
+      </label>
+      <label>Ano
+        <select id="f-ano"><option value="">Todos</option></select>
+      </label>
+      <label>Matéria
+        <select id="f-materia"><option value="">Todas</option></select>
+      </label>
+      <label>Dificuldade
+        <select id="f-dificuldade">
+          <option value="">Todas</option>
+          <option value="facil">Fácil</option>
+          <option value="media">Média</option>
+          <option value="dificil">Difícil</option>
+        </select>
+      </label>
+    </div>
+
+    <input id="busca" class="busca" type="search" placeholder="Buscar no enunciado..." />
+
+    <p id="contador" class="contador"></p>
+    <div id="lista"></div>
+    <button id="carregar-mais" class="btn-primary carregar-mais">Carregar mais</button>
+  </section>
+
+  <footer class="footer">
+    <div>© <span id="ano"></span> Instituto LEMMA · Todos os direitos reservados.</div>
+    <div class="footer-mcode">
+      <span>Desenvolvido por</span>
+      <img src="../assets/mcode-logo.svg" alt="MCode" />
+    </div>
+  </footer>
+
+  <script>
+    const hamburguer = document.getElementById('hamburguer');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburguer.addEventListener('click', () => {
+      hamburguer.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+    });
+    document.getElementById('ano').textContent = new Date().getFullYear();
+  </script>
+  <script type="module" src="../js/questoes.js"></script>
+  <script src="../js/cursor.js"></script>
+</body>
+</html>

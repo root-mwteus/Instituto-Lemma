@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DF5L2E6KL7"></script>
+  <footer class="footer">
+    <div>© 2026 Instituto LEMMA · Todos os direitos reservados.</div>
+    <div class="footer-mcode">
+      <span>Desenvolvido por</span>
+      <img src="../../assets/mcode-logo.svg" alt="MCode" />
+    </div>
+  </footer>
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DF5L2E6KL7');
+  </script>
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eletromagnetismo — Instituto LEMMA</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="stylesheet" href="../../css/home.css">
+  </head>
+  <body>
+    <section class="section">
+      <a href="fisica.html" class="btn-outline">← Voltar para Física</a>
+      <div style="margin-top:2.5rem;"><span class="editorial-kicker">Acervo Autoral</span><h2>Eletromagnetismo</h2></div>
+      <p class="section-sub">Todas as apostilas autorais de Eletromagnetismo.</p>
+
+      <div class="sumario">
+        <h3>Sumário</h3>
+        <ul id="sumarioList"></ul>
+      </div>
+
+      <div id="apostilasList"></div>
+    </section>
+
+    <script>
+      const apostilas = [
+        {
+          titulo: 'Lista Lei de Gauss Nível Extremo',
+          id: '1gtmPUtMECl1q9tLgdwn6vbjfaZofFu73'
+        },
+      ];
+
+      const sumario = document.getElementById('sumarioList');
+      const lista = document.getElementById('apostilasList');
+
+      if (apostilas.length === 0) {
+        sumario.innerHTML = '<li style="opacity:.7;">Em breve…</li>';
+        lista.innerHTML = '<p class="vazio">Nenhuma apostila publicada ainda. Em breve.</p>';
+      } else {
+        sumario.innerHTML = apostilas
+          .map((a, i) => `<li><a href="#apostila-${i}">${a.titulo}</a></li>`)
+          .join('');
+
+        lista.innerHTML = apostilas
+          .map((a, i) => `
+            <div class="apostila-item" id="apostila-${i}">
+              <h3>${a.titulo}</h3>
+              <a href="https://drive.google.com/file/d/${a.id}/view"
+                 rel="noopener"
+                 class="btn-primary">
+                Abrir no Drive ↗
+              </a>
+              <iframe class="drive-preview"
+                src="https://drive.google.com/file/d/${a.id}/preview"
+                allow="autoplay"></iframe>
+            </div>`)
+          .join('');
+      }
+    </script>
+    <script src="../../js/cursor.js"></script>
+</body>
+</html>

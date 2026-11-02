@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DF5L2E6KL7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DF5L2E6KL7');
+</script>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matemática — Instituto LEMMA</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../css/home.css">
+</head>
+<body>
+  <section class="section" style="border-bottom:none;">
+    <a href="../../index.html" class="btn-outline">← Voltar ao início</a>
+    <div style="margin-top:2.5rem;">
+      <span class="editorial-kicker">Acervo Didático</span>
+      <h2>Matemática</h2>
+      <p class="section-sub">Escolha um assunto para acessar as apostilas e listas autorais.</p>
+    </div>
+    <div class="grid grid-3" id="assuntosGrid" style="margin-top:2.5rem;"></div>
+  </section>
+
+  <footer class="footer">
+    <div>© 2026 Instituto LEMMA · Todos os direitos reservados.</div>
+    <div class="footer-mcode">
+      <span>Desenvolvido por</span>
+      <img src="../../assets/mcode-logo.svg" alt="MCode" />
+    </div>
+  </footer>
+
+  <script>
+    const assuntos = [
+      { nome: 'Aritmética',          link: 'mat-aritmetica.html' },
+      { nome: 'Álgebra',             link: 'mat-algebra.html' },
+      { nome: 'Geometria',           link: 'mat-geometria.html' },
+      { nome: 'Matemática Discreta', link: 'mat-discreta.html' },
+      { nome: 'Cálculo',             link: 'mat-calculo.html' },
+      { nome: 'Estatística',         link: 'mat-estatistica.html' },
+    ];
+    document.getElementById('assuntosGrid').innerHTML = assuntos
+      .map((a, idx) => `
+        <a href="${a.link}" rel="noopener" class="card">
+          <div>
+            <span class="card-index">0${idx + 1} · Matemática</span>
+            <h3>${a.nome}</h3>
+          </div>
+          <span class="acessar">Acessar apostilas →</span>
+        </a>`).join('');
+  </script>
+  <script src="../../js/cursor.js"></script>
+</body>
+</html>

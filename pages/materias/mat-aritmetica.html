@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DF5L2E6KL7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DF5L2E6KL7');
+</script>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aritmética — Instituto LEMMA</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../css/home.css">
+</head>
+<body>
+  <section class="section">
+    <a href="matematica.html" class="btn-outline">← Voltar para Matemática</a>
+    <div style="margin-top:2.5rem;"><span class="editorial-kicker">Acervo Autoral</span><h2>Aritmética</h2></div>
+    <p class="section-sub">Todas as apostilas autorais de Aritmética.</p>
+
+    <div class="sumario">
+      <h3>Sumário</h3>
+      <ul id="sumarioList"></ul>
+    </div>
+
+    <div id="apostilasList"></div>
+  </section>
+
+  <footer class="footer">
+    <div>© 2026 Instituto LEMMA · Todos os direitos reservados.</div>
+    <div class="footer-mcode">
+      <span>Desenvolvido por</span>
+      <img src="../../assets/mcode-logo.svg" alt="MCode" />
+    </div>
+  </footer>
+
+  <script>
+    const apostilas = [
+      { titulo: 'Princípio da Indução Finita - Teoria', id: '1SVnDuF4xXimPoRGzLmFbLzHy__l0V_XK' },
+      { titulo: 'Princípio da Indução Finita - Lista 01', id: '1DGMuTVBGSejvlGt3F0EMlbDxhitfRzn8' },
+    ];
+
+    document.getElementById('sumarioList').innerHTML = apostilas
+      .map((a, i) => `<li><a href="#apostila-${i}">${a.titulo}</a></li>`).join('');
+
+    document.getElementById('apostilasList').innerHTML = apostilas
+      .map((a, i) => `
+        <div class="apostila-item" id="apostila-${i}">
+          <h3>${a.titulo}</h3>
+          <a href="https://drive.google.com/file/d/${a.id}/view"
+              rel="noopener" class="btn-primary">
+            Abrir no Drive ↗
+          </a>
+          <iframe class="drive-preview"
+            src="https://drive.google.com/file/d/${a.id}/preview"
+            allow="autoplay"></iframe>
+        </div>`).join('');
+  </script>
+  <script src="../../js/cursor.js"></script>
+</body>
+</html>
