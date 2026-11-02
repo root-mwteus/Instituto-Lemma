@@ -168,17 +168,20 @@ async function carregarApostilas(assunto) {
     .join('');
 
   lista.innerHTML = data
-    .map((a, i) => `
-      <div class="apostila-item" id="apostila-${i}">
-        <h3>${escaparHTML(a.titulo)}</h3>
-        <a href="https://drive.google.com/file/d/${a.drive_id}/view"
-           rel="noopener" target="_blank" class="btn-primary">
-          Abrir no Drive ↗
-        </a>
-        <iframe class="drive-preview"
-          src="https://drive.google.com/file/d/${a.drive_id}/preview"
-          allow="autoplay"></iframe>
-      </div>`)
+    .map((a, i) => {
+      const isDirectPdf = Boolean(a.pdf_url) || (a.drive_id && a.drive_id.startsWith('http'));
+      const linkVer = a.pdf_url || (isDirectPdf ? a.drive_id : `https://drive.google.com/file/d/${a.drive_id}/view`);
+      const linkPreview = a.pdf_url || (isDirectPdf ? a.drive_id : `https://drive.google.com/file/d/${a.drive_id}/preview`);
+
+      return `
+        <div class="apostila-item" id="apostila-${i}">
+          <h3>${escaparHTML(a.titulo)}</h3>
+          <a href="${linkVer}" rel="noopener" target="_blank" class="btn-primary">
+            ${a.pdf_url ? 'Abrir PDF ↗' : 'Abrir no Drive ↗'}
+          </a>
+          <iframe class="drive-preview" src="${linkPreview}" allow="autoplay"></iframe>
+        </div>`;
+    })
     .join('');
 }
 
@@ -279,11 +282,13 @@ function extrairId(texto) {
   return m ? m[1] : texto;
 }
 
-// Salva apostila diretamente no Supabase
+// Salva apostila diretamente no Supabase (suporta PDF anexado ou link do Drive)
 async function salvarApostilaBanco() {
   const sel = document.getElementById('assuntoSel');
   const nome = document.getElementById('nome').value.trim();
-  const linkRaw = document.getElementById('link').value.trim();
+  const linkRaw = document.getElementById('link') ? document.getElementById('link').value.trim() : '';
+  const fileInput = document.getElementById('arquivoPdf');
+  const file = fileInput && fileInput.files ? fileInput.files[0] : null;
   const msg = document.getElementById('mensagem');
   const btn = document.getElementById('btnSalvar');
 
@@ -292,17 +297,51 @@ async function salvarApostilaBanco() {
     msg.style.color = '#ff8080';
     return;
   }
-  if (!nome || !linkRaw) {
-    msg.textContent = 'Preencha o nome da apostila e o link/ID do Drive.';
+  if (!nome) {
+    msg.textContent = 'Preencha o nome da apostila.';
+    msg.style.color = '#ff8080';
+    return;
+  }
+  if (!file && !linkRaw) {
+    msg.textContent = 'Anexe um arquivo PDF ou informe o link/ID do Google Drive.';
     msg.style.color = '#ff8080';
     return;
   }
 
   const [materia, assunto] = sel.value.split('||');
-  const drive_id = extrairId(linkRaw);
 
   if (btn) btn.disabled = true;
-  msg.textContent = 'Salvando no banco de dados...';
+
+  let pdf_url = null;
+  let drive_id = null;
+
+  if (file) {
+    msg.textContent = 'Enviando arquivo PDF...';
+    msg.style.color = '#c4b5fd';
+
+    const extensao = file.name.split('.').pop();
+    const nomeLimpo = file.name.replace(/[^a-zA-Z0-9_-]/g, '_');
+    const caminho = `${Date.now()}_${nomeLimpo}.${extensao}`;
+
+    const { error: upErr } = await db.storage
+      .from('apostilas')
+      .upload(caminho, file, { contentType: 'application/pdf', upsert: true });
+
+    if (upErr) {
+      if (btn) btn.disabled = false;
+      msg.textContent = 'Erro ao enviar PDF: ' + upErr.message;
+      msg.style.color = '#ff8080';
+      return;
+    }
+
+    const { data: pubData } = db.storage.from('apostilas').getPublicUrl(caminho);
+    pdf_url = pubData.publicUrl;
+    drive_id = caminho;
+  } else {
+    drive_id = extrairId(linkRaw);
+  }
+
+  msg.textContent = 'Salvando no acervo...';
   msg.style.color = '#c4b5fd';
 
   // Obter próxima ordem
@@ -319,7 +358,8 @@ async function salvarApostilaBanco() {
     materia,
     assunto,
     titulo: nome,
-    drive_id,
+    drive_id: drive_id || 'pdf',
+    pdf_url,
     ordem: novaOrdem
   });
 
@@ -329,10 +369,13 @@ async function salvarApostilaBanco() {
     msg.textContent = 'Erro ao salvar: ' + error.message;
     msg.style.color = '#ff8080';
   } else {
-    msg.textContent = 'Apostila cadastrada com sucesso!';
+    msg.textContent = file ? 'PDF enviado e publicado com sucesso!' : 'Apostila cadastrada com sucesso!';
     msg.style.color = '#4ade80';
     document.getElementById('nome').value = '';
-    document.getElementById('link').value = '';
+    if (document.getElementById('link')) document.getElementById('link').value = '';
+    if (fileInput) fileInput.value = '';
+    const labelFile = document.getElementById('nomeArquivoPdf');
+    if (labelFile) labelFile.textContent = 'Nenhum arquivo selecionado';
     listarApostilasAdmin(assunto);
   }
 }
@@ -368,8 +411,13 @@ async function listarApostilasAdmin(assunto) {
       ${data.map((a, i) => `
         <div style="display:flex; justify-content:space-between; align-items:center; background:#0b0a0f; border:1px solid rgba(255,255,255,0.1); padding:0.85rem 1rem; border-radius:2px;">
           <div>
-            <strong style="font-size:0.92rem; color:#fff;">${i+1}. ${escaparHTML(a.titulo)}</strong>
-            <div style="font-size:0.75rem; color:#888; margin-top:2px;">ID: ${escaparHTML(a.drive_id)}</div>
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <strong style="font-size:0.92rem; color:#fff;">${i+1}. ${escaparHTML(a.titulo)}</strong>
+              ${a.pdf_url ? '<span style="font-size:0.62rem; background:#3b2d54; color:#c4b5fd; padding:0.15rem 0.4rem; border-radius:2px; font-weight:600;">PDF ANEXADO</span>' : '<span style="font-size:0.62rem; background:#1c2738; color:#93c5fd; padding:0.15rem 0.4rem; border-radius:2px; font-weight:600;">GOOGLE DRIVE</span>'}
+            </div>
+            <div style="font-size:0.75rem; color:#888; margin-top:3px;">
+              ${a.pdf_url ? `<a href="${a.pdf_url}" target="_blank" style="color:#c4b5fd; text-decoration:underline;">Ver arquivo PDF</a>` : `ID: ${escaparHTML(a.drive_id)}`}
+            </div>
           </div>
           <button type="button" class="btn-danger" style="margin-top:0; padding:0.45rem 0.85rem;" onclick="removerApostilaBanco('${a.id}', '${escaparHTML(assunto)}')">
             Excluir

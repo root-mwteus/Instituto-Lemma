@@ -26,6 +26,64 @@
     .btn-link:hover { border-color: #c4b5fd; color: #c4b5fd; }
     #mensagem { margin-top: 0.85rem; font-size: 0.88rem; min-height: 1.3em; }
     .dica { font-size: 0.78rem; color: #a8a2b8; margin: 0.35rem 0; }
+
+    /* Alternador de tipo de anexo (PDF x Drive) */
+    .origem-tabs {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+    .origem-btn {
+      flex: 1;
+      padding: 0.65rem 0.85rem;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #a8a2b8;
+      border-radius: 2px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .origem-btn.ativo {
+      background: rgba(196, 181, 253, 0.12);
+      border-color: #c4b5fd;
+      color: #f4f2f8;
+    }
+
+    /* Input personalizado para arquivo PDF */
+    .file-dropzone {
+      border: 1px dashed rgba(196, 181, 253, 0.35);
+      border-radius: 2px;
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      background: rgba(11, 10, 15, 0.6);
+      transition: border-color 0.2s, background 0.2s;
+      margin-top: 0.35rem;
+    }
+    .file-dropzone:hover {
+      border-color: #c4b5fd;
+      background: rgba(196, 181, 253, 0.04);
+    }
+    .file-dropzone span {
+      display: block;
+      font-size: 0.78rem;
+      color: #c4b5fd;
+      font-weight: 500;
+    }
+    .file-dropzone small {
+      display: block;
+      font-size: 0.7rem;
+      color: #6e687f;
+      margin-top: 0.25rem;
+    }
+    #arquivoPdf {
+      display: none;
+    }
   </style>
 </head>
 <body>
@@ -37,7 +95,7 @@
         <a class="btn-link" href="painel.html">Painel</a>
       </div>
     </div>
-    <p class="dica">Adicione, visualize e remova apostilas diretamente no banco de dados do Supabase.</p>
+    <p class="dica">Publique apostilas anexando arquivos PDF diretamente ou compartilhando pelo Google Drive.</p>
 
     <label for="assuntoSel">1. Matéria → Assunto</label>
     <select id="assuntoSel">
@@ -48,10 +106,32 @@
     <label for="nome">2. Nome da Apostila / Lista</label>
     <input type="text" id="nome" placeholder="Ex: Somas Telescópicas - Teoria e Aplicações">
 
-    <label for="link">3. Link do Drive ou ID</label>
-    <input type="text" id="link" placeholder="Cole o link de compartilhamento do Drive ou apenas o ID do arquivo">
+    <label>3. Como deseja disponibilizar o material?</label>
+    <div class="origem-tabs">
+      <button type="button" class="origem-btn ativo" id="tabPdf" onclick="trocarModo('pdf')">
+        📄 Anexar Arquivo PDF
+      </button>
+      <button type="button" class="origem-btn" id="tabDrive" onclick="trocarModo('drive')">
+        🔗 Link do Google Drive
+      </button>
+    </div>
 
-    <div style="margin-top: 1.25rem;">
+    <!-- Bloco 1: Upload de PDF -->
+    <div id="blocoPdf">
+      <label for="arquivoPdf" class="file-dropzone" id="dropzonePdf">
+        <span id="nomeArquivoPdf">Clique para selecionar o PDF do seu computador</span>
+        <small>Formato aceito: .pdf (máx. recomendado: 50MB)</small>
+      </label>
+      <input type="file" id="arquivoPdf" accept="application/pdf,.pdf" onchange="aoSelecionarPdf(this)">
+    </div>
+
+    <!-- Bloco 2: Link do Drive -->
+    <div id="blocoDrive" style="display:none;">
+      <input type="text" id="link" placeholder="Cole o link de compartilhamento do Drive ou apenas o ID">
+      <p class="dica">Exemplo: https://drive.google.com/file/d/1gtmPUtMECl1q.../view</p>
+    </div>
+
+    <div style="margin-top: 1.5rem;">
       <button type="button" id="btnSalvar" onclick="salvarApostilaBanco()">Publicar Apostila no Acervo ↗</button>
     </div>
     <p id="mensagem"></p>
@@ -60,6 +140,37 @@
     <div id="listaAdmin" style="margin-top: 1.5rem;"></div>
   </div>
 
+  <script>
+    function trocarModo(modo) {
+      const bPdf = document.getElementById('blocoPdf');
+      const bDrive = document.getElementById('blocoDrive');
+      const tPdf = document.getElementById('tabPdf');
+      const tDrive = document.getElementById('tabDrive');
+
+      if (modo === 'pdf') {
+        bPdf.style.display = 'block';
+        bDrive.style.display = 'none';
+        tPdf.classList.add('ativo');
+        tDrive.classList.remove('ativo');
+      } else {
+        bPdf.style.display = 'none';
+        bDrive.style.display = 'block';
+        tPdf.classList.remove('ativo');
+        tDrive.classList.add('ativo');
+      }
+    }
+
+    function aoSelecionarPdf(input) {
+      const label = document.getElementById('nomeArquivoPdf');
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        const tamanhoMb = (file.size / (1024 * 1024)).toFixed(2);
+        label.innerHTML = `📄 <strong>${file.name}</strong> (${tamanhoMb} MB)`;
+      } else {
+        label.textContent = 'Clique para selecionar o PDF do seu computador';
+      }
+    }
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../js/app.js"></script>
   <script src="../js/cursor.js"></script>
