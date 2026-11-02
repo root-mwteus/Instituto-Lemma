@@ -1,3 +1,9 @@
+function escapar(txt = '') {
+  const div = document.createElement('div');
+  div.textContent = txt;
+  return div.innerHTML;
+}
+
 function formatarTempo(seg) {
   const h = Math.floor(seg / 3600);
   const m = Math.floor((seg % 3600) / 60);
@@ -17,7 +23,7 @@ async function carregarRanking() {
   const { data, error } = await db.rpc('ranking_top10');
 
   if (error) {
-    lista.innerHTML = `<p class="vazio">Erro ao carregar: ${error.message}</p>`;
+    lista.innerHTML = `<p class="vazio">Erro ao carregar: ${escapar(error.message)}</p>`;
     return;
   }
   if (!data || data.length === 0) {
@@ -33,7 +39,7 @@ async function carregarRanking() {
       <div class="linha ${classe}">
         <span class="pos">${pos}</span>
         <img class="foto" src="${foto}" alt="">
-        <span class="nome">${aluno.nome}</span>
+        <span class="nome">${escapar(aluno.nome || 'Aluno')}</span>
         <span class="tempo">${formatarTempo(aluno.total_segundos)}</span>
       </div>`;
   }).join('');

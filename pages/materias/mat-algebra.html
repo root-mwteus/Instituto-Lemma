@@ -38,40 +38,10 @@
     </div>
   </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../../js/app.js"></script>
   <script>
-    const apostilas = [
-      { titulo: 'Teoria Aprofundada Álgebra - Germath', id: '1R2qgQ5YISa9OSkQ0Go7FANU-5iqQjdOG' },
-      { titulo: 'Polinômios Teoria', id: '1sPyj0nARc84HB6PIAeRXTk9VGZNghflB' },
-      { titulo: 'Produtos Notáveis - Teoria', id: '1TH9ezVJIRIF_C0D3Ba1cVJ005G9nFlYZ' },
-      { titulo: 'Somas de Newton - Teoria', id: '1IR05Q-dYFFWP562Bj_S_ULEkQDAhWdmQ' },
-      { titulo: 'Soma Telescópica - Teoria', id: '1aKAYMVDxcn9XI8wywsWiKVTVD_4mD1vt' },
-      { titulo: 'Alguns Problemas Legais - Lista 01', id: '1BrStquPy0YZXH_zOysNnPFGC6JBANkFJ' },
-      { titulo: 'Alguns Problemas Legais - Lista 01 (Soluções)', id: '1jktEYL--fH-lZNtupeRm0OqCpshC-OLS' },
-      { titulo: 'Manipulação Algébrica - Lista 01', id: '1wj10o1uQUfdpk9D0jncz2T1ZP59aPF6r' },
-      { titulo: 'Manipulação Algébrica - Lista 01 (Soluções)', id: '1svN9-eeRpkidRZhD-vCH3Vb6SigSNwLK' },
-      { titulo: 'Mais ideias - Lista 01', id: '12PJoZKgaVCTWgb1OEXMPj1xo2eFP9Lw3' },
-      { titulo: 'Polinômios - Lista 01 (Alves)', id: '1Y_pmSppaBybMuPHlsK77N3kL5tXLBR-C' },
-      { titulo: 'Somas de Newton - Lista 01', id: '1EMkELdDeOFzXTHtNIcrxtopB66sWrOSb' },
-      { titulo: 'Somas de Newton - Lista 02', id: '1dvF2sYTgm81AXb4kIjIyto9O3WryZL_0' },
-      { titulo: 'Soma Telescópica - Lista 01', id: '10S2jvGi_T6Yg5EFQ8KgTuzxkInsRnBZz' },
-      { titulo: 'Soma Telescópica - Lista 02', id: '1nLz8TbZSezFe-hud-MvkKBkkNtjBAW4H' },
-    ];
-
-    document.getElementById('sumarioList').innerHTML = apostilas
-      .map((a, i) => `<li><a href="#apostila-${i}">${a.titulo}</a></li>`).join('');
-
-    document.getElementById('apostilasList').innerHTML = apostilas
-      .map((a, i) => `
-        <div class="apostila-item" id="apostila-${i}">
-          <h3>${a.titulo}</h3>
-          <a href="https://drive.google.com/file/d/${a.id}/view"
-              rel="noopener" class="btn-primary">
-            Abrir no Drive ↗
-          </a>
-          <iframe class="drive-preview"
-            src="https://drive.google.com/file/d/${a.id}/preview"
-            allow="autoplay"></iframe>
-        </div>`).join('');
+    carregarApostilas('Álgebra');
   </script>
   <script src="../../js/cursor.js"></script>
 </body>

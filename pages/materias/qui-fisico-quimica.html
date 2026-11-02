@@ -38,30 +38,10 @@
     </div>
   </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../../js/app.js"></script>
   <script>
-    const apostilas = [
-      { titulo: 'Cinética Química Avançada - Teoria e Aplicações para IME/ITA', id: '1uzTypFYHosF0s2iBTTtyVQoq4eD5hMSp' },
-      { titulo: 'Equações Integradas', id: '1sY676WqPqdq-LT-valEZX87dXOdqNYOV' },
-      { titulo: 'Estequiometria, Velocidade e Mecanismos de Reação', id: '1RLDHX99K5TvweMpaK7AXR1XLn_SZTbCh' },
-      { titulo: 'Simulado de Cinética Química', id: '1XgTjs4Ajlvb6rw_wlNcpJ_yV0-1S8lgR' },
-      { titulo: 'Simulado de Cinética Química - Solucionário', id: '1kjpYaFQOY_3JWjACmBK9zd6QJo7dXSq1' },
-    ];
-
-    const sumario = document.getElementById('sumarioList');
-    const lista = document.getElementById('apostilasList');
-
-    if (apostilas.length === 0) {
-      sumario.innerHTML = '<li style="opacity:.7;">Em breve…</li>';
-      lista.innerHTML = '<p class="vazio">Nenhuma apostila publicada ainda. Em breve.</p>';
-    } else {
-      sumario.innerHTML = apostilas.map((a, i) => `<li><a href="#apostila-${i}">${a.titulo}</a></li>`).join('');
-      lista.innerHTML = apostilas.map((a, i) => `
-        <div class="apostila-item" id="apostila-${i}">
-          <h3>${a.titulo}</h3>
-          <a href="https://drive.google.com/file/d/${a.id}/view"  rel="noopener" class="btn-primary">Abrir no Drive ↗</a>
-          <iframe class="drive-preview" src="https://drive.google.com/file/d/${a.id}/preview" allow="autoplay"></iframe>
-        </div>`).join('');
-    }
+    carregarApostilas('Físico-Química');
   </script>
   <script src="../../js/cursor.js"></script>
 </body>

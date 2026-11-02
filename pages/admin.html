@@ -13,64 +13,54 @@
     h1 { font-size: 2rem; }
     h2 { font-size: 1.55rem; margin-bottom: 0.5rem; }
     label { display: block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #a8a2b8; margin-top: 1rem; }
-    input, textarea, select { width: 100%; padding: 0.7rem 0.9rem; margin: 0.35rem 0; border: 1px solid rgba(255,255,255,.12); border-radius: 2px; background: #0b0a0f; color: #f4f2f8; font-family: inherit; outline: none; }
-    textarea { font-family: monospace; font-size: 13px; }
-    button { padding: 0.7rem 1.25rem; background: #dcd3f2; color: #0b0a0f; border: 1px solid #dcd3f2; border-radius: 2px; cursor: pointer; margin-top: 0.5rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+    input, textarea, select { width: 100%; padding: 0.75rem 0.95rem; margin: 0.35rem 0; border: 1px solid rgba(255,255,255,.12); border-radius: 2px; background: #0b0a0f; color: #f4f2f8; font-family: inherit; outline: none; }
+    input:focus, select:focus { border-color: #c4b5fd; }
+    button { padding: 0.75rem 1.4rem; background: #dcd3f2; color: #0b0a0f; border: 1px solid #dcd3f2; border-radius: 2px; cursor: pointer; margin-top: 0.65rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; transition: background 0.2s; }
     button:hover { background: #ece6fa; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-danger { background: transparent; color: #f87171; border-color: rgba(248,113,113,.35); }
     .btn-danger:hover { background: rgba(248,113,113,.1); }
     .card { background: #110f18; padding: 2rem; border-radius: 2px; border: 1px solid rgba(255,255,255,.11); margin-top: 1.5rem; }
     .topo { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.5rem; }
-    .btn-link { text-decoration: none; background: transparent; color: #f4f2f8; border: 1px solid rgba(255,255,255,.15); padding: 0.55rem 1rem; border-radius: 2px; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; }
+    .btn-link { text-decoration: none; background: transparent; color: #f4f2f8; border: 1px solid rgba(255,255,255,.15); padding: 0.55rem 1rem; border-radius: 2px; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; transition: color 0.2s, border-color 0.2s; }
     .btn-link:hover { border-color: #c4b5fd; color: #c4b5fd; }
-    #mensagem { margin-top: 0.75rem; font-size: 0.85rem; }
-    .dica { font-size: 0.78rem; color: #a8a2b8; margin: 0.3rem 0; }
+    #mensagem { margin-top: 0.85rem; font-size: 0.88rem; min-height: 1.3em; }
+    .dica { font-size: 0.78rem; color: #a8a2b8; margin: 0.35rem 0; }
   </style>
 </head>
 <body>
   <div class="card">
     <div class="topo">
-      <h1>Publicar Apostila</h1>
-      <a class="btn-link" href="cadastro-questoes.html">Cadastrar Questões →</a>
+      <h1>Gerenciar Apostilas</h1>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <a class="btn-link" href="cadastro-questoes.html">Cadastrar Questões →</a>
+        <a class="btn-link" href="painel.html">Painel</a>
+      </div>
     </div>
+    <p class="dica">Adicione, visualize e remova apostilas diretamente no banco de dados do Supabase.</p>
 
-    <label>Matéria → Assunto</label>
+    <label for="assuntoSel">1. Matéria → Assunto</label>
     <select id="assuntoSel">
-      <option value="">Selecione...</option>
+      <option value="">Carregando matérias...</option>
     </select>
     <p class="dica" id="arquivoInfo"></p>
 
-    <label>Array atual do arquivo (cole o conteúdo entre os colchetes de <code>const apostilas = [ ... ]</code>)</label>
-    <textarea id="arrayAtual" rows="6" placeholder="Cole aqui o array atual, ou deixe vazio se for o primeiro."></textarea>
-    <button type="button" onclick="carregarAtual()">Ler apostilas coladas</button>
+    <label for="nome">2. Nome da Apostila / Lista</label>
+    <input type="text" id="nome" placeholder="Ex: Somas Telescópicas - Teoria e Aplicações">
 
-    <label>Nome da apostila</label>
-    <input type="text" id="nome" placeholder="Ex: Funções - Lista 01">
+    <label for="link">3. Link do Drive ou ID</label>
+    <input type="text" id="link" placeholder="Cole o link de compartilhamento do Drive ou apenas o ID do arquivo">
 
-    <label>Link do Drive ou ID</label>
-    <input type="text" id="link" placeholder="https://drive.google.com/file/d/ID/view ou só o ID">
-
-    <label>Posição</label>
-    <select id="posicao">
-      <option value="fim">Ao final</option>
-    </select>
-
-    <div style="margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
-      <button type="button" onclick="gerar()">Gerar código</button>
-      <button type="button" class="btn-danger" onclick="removerApostila()">Remover apostila selecionada</button>
+    <div style="margin-top: 1.25rem;">
+      <button type="button" id="btnSalvar" onclick="salvarApostilaBanco()">Publicar Apostila no Acervo ↗</button>
     </div>
     <p id="mensagem"></p>
+
+    <!-- Lista dinâmica de apostilas cadastradas no assunto selecionado -->
+    <div id="listaAdmin" style="margin-top: 1.5rem;"></div>
   </div>
 
-  <div class="card" id="resultadoCard" style="display:none;">
-    <h2>Novo array — copie e cole no arquivo</h2>
-    <p class="dica" id="ondeColar"></p>
-    <textarea id="resultado" rows="12" readonly></textarea>
-    <br>
-    <button type="button" onclick="copiar()">Copiar código</button>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net.npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../js/app.js"></script>
   <script src="../js/cursor.js"></script>
 </body>

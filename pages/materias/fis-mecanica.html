@@ -38,30 +38,10 @@
     </div>
   </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../../js/app.js"></script>
   <script>
-    const apostilas = [
-      { titulo: 'Cinemática - Teoria', id: '1sJc0y2NnljjmF_mZ9hyx71KnTOGMN9Fy' },
-      { titulo: 'Leis de Newton - Teoria', id: '15IRv-0xW0w09OZ1N1UY6ai9fBpDVsigd' },
-      { titulo: 'Questões de Leis de Newton - Lista 01', id: '1kcD-nq8MYX70dfyjjbTq33IijqaVfWPM' },
-      { titulo: 'Problemas Selecionados de Leis de Newton - Lista 01', id: '10_WLjvij4Lxteynbrfa1MzQrch43wiSN' },
-      { titulo: 'Problemas Selecionados de Leis de Newton - Lista 02', id: '1USk59222JjmdBPUXrurA4XO8q5SM2EO9' },
-    ];
-
-    document.getElementById('sumarioList').innerHTML = apostilas
-      .map((a, i) => `<li><a href="#apostila-${i}">${a.titulo}</a></li>`).join('');
-
-    document.getElementById('apostilasList').innerHTML = apostilas
-      .map((a, i) => `
-        <div class="apostila-item" id="apostila-${i}">
-          <h3>${a.titulo}</h3>
-          <a href="https://drive.google.com/file/d/${a.id}/view"
-              rel="noopener" class="btn-primary">
-            Abrir no Drive ↗
-          </a>
-          <iframe class="drive-preview"
-            src="https://drive.google.com/file/d/${a.id}/preview"
-            allow="autoplay"></iframe>
-        </div>`).join('');
+    carregarApostilas('Mecânica Clássica');
   </script>
   <script src="../../js/cursor.js"></script>
 </body>

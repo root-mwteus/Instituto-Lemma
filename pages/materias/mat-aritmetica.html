@@ -38,27 +38,10 @@
     </div>
   </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../../js/app.js"></script>
   <script>
-    const apostilas = [
-      { titulo: 'Princípio da Indução Finita - Teoria', id: '1SVnDuF4xXimPoRGzLmFbLzHy__l0V_XK' },
-      { titulo: 'Princípio da Indução Finita - Lista 01', id: '1DGMuTVBGSejvlGt3F0EMlbDxhitfRzn8' },
-    ];
-
-    document.getElementById('sumarioList').innerHTML = apostilas
-      .map((a, i) => `<li><a href="#apostila-${i}">${a.titulo}</a></li>`).join('');
-
-    document.getElementById('apostilasList').innerHTML = apostilas
-      .map((a, i) => `
-        <div class="apostila-item" id="apostila-${i}">
-          <h3>${a.titulo}</h3>
-          <a href="https://drive.google.com/file/d/${a.id}/view"
-              rel="noopener" class="btn-primary">
-            Abrir no Drive ↗
-          </a>
-          <iframe class="drive-preview"
-            src="https://drive.google.com/file/d/${a.id}/preview"
-            allow="autoplay"></iframe>
-        </div>`).join('');
+    carregarApostilas('Aritmética');
   </script>
   <script src="../../js/cursor.js"></script>
 </body>
