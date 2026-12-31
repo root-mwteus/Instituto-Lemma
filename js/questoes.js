@@ -1,5 +1,5 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
-import { renderMath } from './math-latex.js';
+import { renderMath, formatarTexto } from './math-latex.js';
 
 const SUPABASE_URL = 'https://xtmnwjiqmesvmdgfvpkk.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable__zF0cmbP4XPdQAnLjIz4rw_HKa95Gi5';
@@ -122,7 +122,7 @@ function renderMais() {
       corpoResposta = `
         <div class="discursiva-box">
           <button class="btn-gabarito" type="button">Ver gabarito</button>
-          <div class="gabarito" style="display:none;">${escapar(q.correta || '')}</div>
+          <div class="gabarito" style="display:none;">${formatarTexto(q.correta || '')}</div>
         </div>`;
 
     } else if (tipo === 'somatorio') {
@@ -131,7 +131,7 @@ function renderMais() {
         .map(val => `
           <div class="alt-soma">
             <span class="letra">${String(val).padStart(2,'0')})</span>
-            <span>${escapar(q.alternativas[val])}</span>
+            <span>${formatarTexto(q.alternativas[val])}</span>
           </div>`).join('');
       corpoResposta = `
         <div class="alternativas">${itens}</div>
@@ -149,7 +149,7 @@ function renderMais() {
         .map(letra => `
           <div class="alt" data-letra="${letra}">
             <span class="letra">${letra})</span>
-            <span>${escapar(q.alternativas[letra])}</span>
+            <span>${formatarTexto(q.alternativas[letra])}</span>
           </div>`).join('');
       corpoResposta = `<div class="alternativas">${alts}</div>`;
     }
@@ -163,10 +163,10 @@ function renderMais() {
           <span class="tag">${escapar(q.assunto)}</span>
           <span class="tag dif-${dif.chave}">${dif.label}</span>
         </div>
-        <div class="enunciado">${escapar(q.enunciado)}</div>
+        <div class="enunciado">${formatarTexto(q.enunciado)}</div>
         ${q.imagem_url ? `<img src="${q.imagem_url}" alt="imagem da questão" loading="lazy">` : ''}
         ${corpoResposta}
-        ${q.explicacao ? `<div class="explicacao"><strong>Resolução:</strong> ${escapar(q.explicacao)}</div>` : ''}
+        ${q.explicacao ? `<div class="explicacao"><strong>Resolução:</strong> ${formatarTexto(q.explicacao)}</div>` : ''}
         <div class="stats">${total ? `${taxa}% de acerto · ${total} resposta(s)` : 'Ainda sem respostas'}</div>
       </div>
     `;

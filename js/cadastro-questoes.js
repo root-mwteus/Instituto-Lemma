@@ -1,6 +1,6 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 import imageCompression from 'https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/+esm';
-import { renderMath } from './math-latex.js';
+import { renderMath, formatarTexto } from './math-latex.js';
 
 const SUPABASE_URL = 'https://xtmnwjiqmesvmdgfvpkk.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable__zF0cmbP4XPdQAnLjIz4rw_HKa95Gi5';
@@ -115,7 +115,7 @@ function montarPreview() {
   if (tipo === '5alt' || tipo === '4alt') {
     const alts = alternativasPreenchidas(tipo === '5alt' ? ['A','B','C','D','E'] : ['A','B','C','D'])
       .map(([l, texto]) => `
-        <div class="alt"><span class="letra">${l})</span><span>${escapar(texto)}</span></div>`)
+        <div class="alt"><span class="letra">${l})</span><span>${formatarTexto(texto)}</span></div>`)
       .join('');
     corpo = `<div class="alternativas">${alts}</div>`;
 
@@ -132,7 +132,7 @@ function montarPreview() {
       corpo = `
         <div class="discursiva-box">
           <button class="btn-gabarito" type="button" disabled>Ver gabarito</button>
-          <div class="gabarito">${escapar(gabarito)}</div>
+          <div class="gabarito">${formatarTexto(gabarito)}</div>
         </div>`;
     }
 
@@ -143,7 +143,7 @@ function montarPreview() {
       .map(inp => `
         <div class="alt-soma">
           <span class="letra">${String(inp.dataset.valor).padStart(2,'0')})</span>
-          <span>${escapar(inp.value.trim())}</span>
+          <span>${formatarTexto(inp.value.trim())}</span>
         </div>`).join('');
     corpo = `
       <div class="alternativas">${itens}</div>
@@ -155,13 +155,13 @@ function montarPreview() {
     : '';
 
   const resolucao = explicacao
-    ? `<div class="explicacao"><strong>Resolução:</strong> ${escapar(explicacao)}</div>`
+    ? `<div class="explicacao"><strong>Resolução:</strong> ${formatarTexto(explicacao)}</div>`
     : '';
 
   return `
     <div class="questao preview-cartao">
       <div class="tags">${tags}</div>
-      ${enunciado ? `<div class="enunciado">${escapar(enunciado)}</div>` : ''}
+      ${enunciado ? `<div class="enunciado">${formatarTexto(enunciado)}</div>` : ''}
       ${imagem}
       ${corpo}
       ${resolucao}
