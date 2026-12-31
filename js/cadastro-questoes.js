@@ -1,5 +1,6 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 import imageCompression from 'https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/+esm';
+import { renderMath } from './math-latex.js';
 
 const SUPABASE_URL = 'https://xtmnwjiqmesvmdgfvpkk.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable__zF0cmbP4XPdQAnLjIz4rw_HKa95Gi5';
@@ -20,6 +21,7 @@ inputImagem.addEventListener('change', () => {
   } else {
     preview.style.display = 'none';
   }
+  atualizarPreview();
 });
 
 // Alternância de tipo de questão
@@ -64,7 +66,129 @@ checksSoma.forEach(chk => chk.addEventListener('change', () => {
     .filter(c => c.checked)
     .reduce((acc, c) => acc + Number(c.dataset.valor), 0);
   somaResultado.textContent = soma;
+  atualizarPreview();
 }));
+
+// ── Pré-visualização com LaTeX ──────────────────────────────────
+const previewQuestao = document.getElementById('preview-questao');
+let timerPreview;
+
+function escapar(txt = '') {
+  const div = document.createElement('div');
+  div.textContent = txt;
+  return div.innerHTML;
+}
+
+const campo = id => (document.getElementById(id)?.value || '').trim();
+
+function alternativasPreenchidas(letras) {
+  return letras
+    .map(l => [l, campo('alt' + l)])
+    .filter(([, texto]) => texto);
+}
+
+function montarPreview() {
+  const tipo = tipoSel.value;
+  const enunciado = campo('enunciado');
+  const explicacao = campo('explicacao');
+
+  const temAlternativas =
+    (tipo === '5alt' || tipo === '4alt')
+      ? alternativasPreenchidas(tipo === '5alt' ? ['A','B','C','D','E'] : ['A','B','C','D']).length > 0
+      : tipo === 'somatorio'
+        ? [...document.querySelectorAll('.soma-texto')].some(i => i.value.trim())
+        : tipo === 'discursiva'
+          ? !!campo('respostaDiscursiva')
+          : true; // vf sempre tem conteúdo
+
+  if (!enunciado && !explicacao && !temAlternativas) return '';
+
+  const tags = [
+    campo('instituicao'),
+    campo('ano'),
+    campo('materia'),
+    campo('assunto'),
+  ].filter(Boolean).map(t => `<span class="tag">${escapar(t)}</span>`).join('');
+
+  let corpo = '';
+
+  if (tipo === '5alt' || tipo === '4alt') {
+    const alts = alternativasPreenchidas(tipo === '5alt' ? ['A','B','C','D','E'] : ['A','B','C','D'])
+      .map(([l, texto]) => `
+        <div class="alt"><span class="letra">${l})</span><span>${escapar(texto)}</span></div>`)
+      .join('');
+    corpo = `<div class="alternativas">${alts}</div>`;
+
+  } else if (tipo === 'vf') {
+    corpo = `
+      <div class="alternativas">
+        <div class="alt"><span class="letra">V)</span><span>Verdadeiro</span></div>
+        <div class="alt"><span class="letra">F)</span><span>Falso</span></div>
+      </div>`;
+
+  } else if (tipo === 'discursiva') {
+    const gabarito = campo('respostaDiscursiva');
+    if (gabarito) {
+      corpo = `
+        <div class="discursiva-box">
+          <button class="btn-gabarito" type="button" disabled>Ver gabarito</button>
+          <div class="gabarito">${escapar(gabarito)}</div>
+        </div>`;
+    }
+
+  } else if (tipo === 'somatorio') {
+    const itens = [...document.querySelectorAll('.soma-texto')]
+      .filter(inp => inp.value.trim())
+      .sort((a, b) => Number(a.dataset.valor) - Number(b.dataset.valor))
+      .map(inp => `
+        <div class="alt-soma">
+          <span class="letra">${String(inp.dataset.valor).padStart(2,'0')})</span>
+          <span>${escapar(inp.value.trim())}</span>
+        </div>`).join('');
+    corpo = `
+      <div class="alternativas">${itens}</div>
+      <p class="preview-soma">Soma correta: <strong>${escapar(somaResultado.textContent)}</strong></p>`;
+  }
+
+  const imagem = (preview.style.display !== 'none' && preview.src)
+    ? `<img src="${preview.src}" alt="imagem da questão">`
+    : '';
+
+  const resolucao = explicacao
+    ? `<div class="explicacao"><strong>Resolução:</strong> ${escapar(explicacao)}</div>`
+    : '';
+
+  return `
+    <div class="questao preview-cartao">
+      <div class="tags">${tags}</div>
+      ${enunciado ? `<div class="enunciado">${escapar(enunciado)}</div>` : ''}
+      ${imagem}
+      ${corpo}
+      ${resolucao}
+    </div>`;
+}
+
+function atualizarPreview() {
+  const html = montarPreview();
+
+  if (!html) {
+    previewQuestao.innerHTML = '<p class="preview-vazio">Preencha o enunciado para ver a pré-visualização.</p>';
+    return;
+  }
+
+  previewQuestao.innerHTML = html;
+  // elemento novo a cada atualização: o KaTeX precisa renderizar de novo
+  renderMath(previewQuestao.querySelector('.preview-cartao'));
+}
+
+function agendarPreview() {
+  clearTimeout(timerPreview);
+  timerPreview = setTimeout(atualizarPreview, 200);
+}
+
+form.addEventListener('input', agendarPreview);
+form.addEventListener('change', agendarPreview);
+atualizarPreview();
 
 // Verifica login + admin
 async function verificarAcesso() {
@@ -190,5 +314,6 @@ form.addEventListener('submit', async (e) => {
     preview.style.display = 'none';
     atualizarTipo();
     somaResultado.textContent = '0';
+    atualizarPreview();
   }
 });

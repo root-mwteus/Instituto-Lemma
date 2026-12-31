@@ -1,4 +1,5 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+import { renderMath } from './math-latex.js';
 
 const SUPABASE_URL = 'https://xtmnwjiqmesvmdgfvpkk.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable__zF0cmbP4XPdQAnLjIz4rw_HKa95Gi5';
@@ -100,6 +101,7 @@ function aplicar() {
 
 function renderMais() {
   const lote = filtradas.slice(exibidas, exibidas + POR_PAGINA);
+  const inicio = lista.children.length;
 
   lista.insertAdjacentHTML('beforeend', lote.map(q => {
     const dif = calcularDificuldade(q);
@@ -174,6 +176,18 @@ function renderMais() {
   btnMais.style.display = exibidas < filtradas.length ? 'block' : 'none';
 
   restaurarRespondidas();
+  renderMathDosCartoes(inicio);
+}
+
+/**
+ * Renderiza o LaTeX das partes sempre visíveis dos cartões recém-inseridos.
+ * Resolução e gabarito ficam escondidos (display:none) — nesses o KaTeX mede
+ * errado, então são renderizados só quando revelados.
+ */
+function renderMathDosCartoes(aPartirDe = 0) {
+  [...lista.children].slice(aPartirDe).forEach(cartao => {
+    cartao.querySelectorAll('.enunciado, .alternativas').forEach(renderMath);
+  });
 }
 
 function restaurarRespondidas() {
@@ -195,7 +209,10 @@ function restaurarRespondidas() {
     });
 
     const exp = questao.querySelector('.explicacao');
-    if (exp) exp.classList.add('visivel');
+    if (exp) {
+      exp.classList.add('visivel');
+      renderMath(exp);
+    }
   });
 }
 
@@ -222,7 +239,10 @@ lista.addEventListener('click', async (e) => {
   if (!acertou) alt.classList.add('errada');
 
   const exp = questao.querySelector('.explicacao');
-  if (exp) exp.classList.add('visivel');
+  if (exp) {
+    exp.classList.add('visivel');
+    renderMath(exp);
+  }
 
   respondidas[id] = escolhida;
   salvarResposta(id, escolhida);
@@ -243,6 +263,7 @@ lista.addEventListener('click', e => {
   const visivel = g.style.display !== 'none';
   g.style.display = visivel ? 'none' : 'block';
   e.target.textContent = visivel ? 'Ver gabarito' : 'Ocultar gabarito';
+  if (!visivel) renderMath(g);
 });
 
 // Conferir somatório

@@ -263,3 +263,39 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* LaTeX (KaTeX) */
+.enunciado .katex-display,
+.alternativas .katex-display,
+.explicacao .katex-display,
+.gabarito .katex-display {
+  margin: 0.85rem 0;
+  padding: 0.2rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.enunciado .katex-display > .katex,
+.alternativas .katex-display > .katex,
+.explicacao .katex-display > .katex,
+.gabarito .katex-display > .katex {
+  font-size: 1.05em;
+}
+
+.alt .katex,
+.alt-soma .katex {
+  font-size: 1.02em;
+}
+
+/* fórmula longa não estoura o cartão em telas estreitas */
+@media (max-width: 480px) {
+  .enunciado .katex-display,
+  .alternativas .katex-display,
+  .explicacao .katex-display,
+  .gabarito .katex-display {
+    margin-left: -0.5rem;
+    margin-right: -0.5rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}

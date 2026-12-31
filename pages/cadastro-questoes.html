@@ -6,6 +6,14 @@
   <title>Cadastro de Questões - Instituto LEMMA</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../css/cadastro-questoes.css">
+
+  <!-- KaTeX: renderização de LaTeX na pré-visualização -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.6/dist/katex.min.css"
+        integrity="sha384-BEr4uE5jhhMZajMxrUuiDsUH3oYU4Sa5CAHJFgwRcgDPPGPQYWen85GahgSWzGOr" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.6/dist/katex.min.js"
+          integrity="sha384-XiaKOUE+Icv8TQR/khDY2VqGlKBvSNShT4Fj7d5e+K0XvRjP1jhIpNN18oG+Vvd/" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.6/dist/contrib/auto-render.min.js"
+          integrity="sha384-EuueiR9dKnqzLXvC6pAUEt3tJ1tkTlO97f7N3Ce89pwD4ImNXZ4caczsLvoGyxPi" crossorigin="anonymous"></script>
 </head>
 <body>
   <main class="container">
@@ -35,6 +43,10 @@
       <label>Enunciado
         <textarea id="enunciado" rows="4" required></textarea>
       </label>
+      <p class="dica-latex">
+        Fórmulas em <strong>LaTeX</strong>: inline com <code>$x^2$</code>, em bloco com <code>$$\int_0^1 x\,dx$$</code>.
+        Ambientes como <code>\begin{cases}...\end{cases}</code> também funcionam.
+      </p>
 
       <label>Imagem da questão (opcional)
         <input type="file" id="imagem" accept="image/*">
@@ -119,6 +131,17 @@
           <option value="dificil">Difícil</option>
         </select>
       </label>
+
+      <!-- Pré-visualização com LaTeX renderizado -->
+      <div class="preview-bloco">
+        <div class="preview-topo">
+          <strong>Pré-visualização</strong>
+          <span>Como a questão vai aparecer no banco</span>
+        </div>
+        <div id="preview-questao" class="preview-questao">
+          <p class="preview-vazio">Preencha o enunciado para ver a pré-visualização.</p>
+        </div>
+      </div>
 
       <button type="submit">Salvar questão</button>
     </form>
